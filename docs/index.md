@@ -36,7 +36,7 @@ This structure allows for reuse of Capability profiles across different Device p
 
 ### Capability profiles
 
-Capability profiles are defined on a node level. Each node represents a certain capability a device posesses which provides state or functionality via its properties.
+Capability profiles are defined on a node level. Each node represents a certain capability a device possesses which provides state or functionality via its properties.
 
 A Capability profile specifies the following:
 
@@ -156,4 +156,4 @@ So overall profile support in this example is:
 - `power-switch`, versions `1.0` to `1.3`
 
 **Note**: to be able to use multiple profiles it is essential that there are no naming
-collissions between the properties used in each of the profiles.
+collisions between the properties used in each of the profiles.

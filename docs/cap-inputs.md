@@ -59,7 +59,7 @@ Topics:
 ```
 homie/5/living-light/$state               → "ready"
 homie/5/living-light/$description         → "{... the above json doc ...}"
-homie/5/living-light/living-motion/$profile/homie-sensor-presence/1 → "0"
+homie/5/living-light/living-motion/$profile/homie-input-presence/1 → "0"
 homie/5/living-light/living-motion/value  → "false"
 ```
 
@@ -76,7 +76,7 @@ Description:
   "version": 7,
   "nodes": {
 
-    "livingroom": {
+    "living-motion": {
       "$profile": ["homie-input-presence/1/0"],
       "name": "Motion detected",
       "properties": {
@@ -118,7 +118,7 @@ Topics:
 ```
 homie/5/living-light/$state                     → "ready"
 homie/5/living-light/$description               → "{... the above json doc ...}"
-homie/5/living-light/living-motion/$profile/homie-sensor-presence/1 → "0"
+homie/5/living-light/living-motion/$profile/homie-input-presence/1 → "0"
 homie/5/living-light/living-motion/value        → "false"
 homie/5/living-light/living-motion/raw          → "true"
 homie/5/living-light/living-motion/raw-topic    → "homeassistant/sensor/some/topic"
