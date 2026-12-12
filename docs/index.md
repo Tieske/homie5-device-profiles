@@ -158,3 +158,8 @@ So overall profile support in this example is:
 
 **Note**: to be able to use multiple profiles it is essential that there are no naming
 collisions between the properties used in each of the profiles.
+
+A device profile's version implicitly pins the versions of the capability profiles it
+names in its own spec text. If a referenced capability profile later bumps its major
+version in a breaking way, the device profile referencing it must bump its own major
+version too, rather than silently carrying on referring to the old capability version.
