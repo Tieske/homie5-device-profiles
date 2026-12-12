@@ -8,6 +8,7 @@ nav:
   - dev-light-dimmable.md
   - dev-shutter.md
   - cap-action.md
+  - cap-color.md
   - cap-inputs.md
   - cap-sensors-numeric.md
   - cap-sensors-binary.md
