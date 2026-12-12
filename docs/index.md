@@ -50,6 +50,7 @@ Note:
 
  - Capabilities MAY have additional properties, unless specified otherwise.
  - Each node represents an instantiation of a capability. There can be more than one of the same capability on a device (e.g. 2 button capability nodes for a wall switch with 2 buttons)
+ - A profile documented as "identical to [other profile] with modifications" inherits that other profile's required properties, optional properties, and actions in full; the listed modifications are the only differences, nothing else is implicitly dropped.
 
 ### Device profiles
 
