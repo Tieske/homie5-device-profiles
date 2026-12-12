@@ -4,7 +4,7 @@ This device description describes a shutter for controlling roller-shutters, bli
 
 ## Shutter introduction
 
-A shutter is a device that controls the covering of a windoow or door. It can be used for security, to block light, or provide privacy.
+A shutter is a device that controls the covering of a window or door. It can be used for security, to block light, or provide privacy.
 
 ## Profile name
 

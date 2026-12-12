@@ -120,7 +120,7 @@ Sensors can be virtual sensors, in the sense that the value is not actually meas
 For example;
 
 - a virtual motion sensor called "ground-floor", that has state "presence" as long as any of the sensors on the ground floor is tripped.
-- a virtual temperature sensor that is set by a controller as the averaga value of all temperature sensors in a room.
+- a virtual temperature sensor that is set by a controller as the average value of all temperature sensors in a room.
 
 By implementing the optional [`raw` property](#raw) the sensor values become settable, and hence the same profile can be used as a virtual sensor.
 

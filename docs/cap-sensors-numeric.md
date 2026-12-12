@@ -4,7 +4,7 @@ This capability description describes a generic numeric sensor node, and derived
 
 ## Numeric sensors introduction
 
-A sensor node measures a single sensor value. The value is published under the property `value`. The descriptions vary by the type of value measured. Depending on the type of sensor, some properties and/or requirements my vary.
+A sensor node measures a single sensor value. The value is published under the property `value`. The descriptions vary by the type of value measured. Depending on the type of sensor, some properties and/or requirements may vary.
 
 They are very strictly defined, allowing only for a single `unit` or `format` attribute. This allows MQTT based querying of specific sensor types, without having to parse the device description.
 
@@ -124,7 +124,7 @@ profile takes this into account by allowing the (raw) value to be settable in th
 
 For example;
 
-- a virtual temperature sensor that is set by a controller as the averaga value of all temperature sensors in a room.
+- a virtual temperature sensor that is set by a controller as the average value of all temperature sensors in a room.
 - a virtual motion sensor called "ground-floor", that has state "presence" as long as any of the sensors on the ground floor is tripped.
 
 By implementing the optional [`raw` property](#raw) the sensor values become settable, and hence the same profile can be used as a virtual sensor.
