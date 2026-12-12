@@ -2,6 +2,12 @@
 
 This capability description describes a generic action node.
 
+**Unlike every other capability profile, `action` is never implemented stand-alone.**
+It only ever exists as a device-level composition of actions contributed by the
+device's other nodes/capabilities (see [Devices vs Nodes](#devices-vs-nodes) below) --
+a device profile, not a capability profile in isolation, decides what actions end up
+in an `action` node and what they're named.
+
 ## Action introduction
 
 An action is something that happens **relative** to the state of a device.
