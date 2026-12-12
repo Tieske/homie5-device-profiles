@@ -27,6 +27,14 @@ The actions typically apply to nodes. Hence the capability-profiles list the act
 
 Devices can define additional actions not bound to a specific node. Additionally a device MAY rename actions in case of naming collisions.
 
+There is no runtime-discoverable mechanism mapping an `action` enum value back to the
+node/capability it affects -- a controller is expected to implement a specific device
+profile, not the generic `action` capability in isolation. So a device profile that
+merges actions from multiple capabilities, or renames one to avoid a collision, MUST
+document the resulting mapping in its own spec text (see
+[`homie-light-dimmable`'s action table](dev-light-dimmable.md#action-optional) for an
+example of this).
+
 ### Examples
 
 A Homie device with 1 node as an action.
