@@ -115,13 +115,26 @@ The brightness node MUST conform to the following additional requirements:
 
 ### action (optional)
 
-The action node (optional) implements the following actions:
+Once the `action` node is included, it MUST implement the following actions -- their
+target nodes (`power`, `brightness`) are themselves always present on this device
+profile, so these are not independently optional once the `action` node itself is
+chosen:
 
-action | optional | description
--|-|-
-toggle | yes | maps to the `power` node, implementing the `toggle` action of the `homie-power-switch` capability.
-step-up | yes | maps to the `brightness` node, implementing the `step-up` action of the `homie-level` capability.
-step-down | yes | maps to the `brightness` node, implementing the `step-down` action of the `homie-level` capability.
+action | description
+-|-
+toggle | maps to the `power` node, implementing the `toggle` action of the `homie-power-switch` capability.
+step-up | maps to the `brightness` node, implementing the `step-up` action of the `homie-level` capability.
+step-down | maps to the `brightness` node, implementing the `step-down` action of the `homie-level` capability.
+
+If the optional [`temperature`](#temperature-optional) node is also present, the
+`action` node MUST additionally implement its `step-up`/`step-down` actions (from the
+same `homie-level` capability), renamed to avoid colliding with `brightness`'s own
+`step-up`/`step-down`:
+
+action | description
+-|-
+temperature-step-up | maps to the `temperature` node, implementing the `step-up` action of the `homie-level` capability.
+temperature-step-down | maps to the `temperature` node, implementing the `step-down` action of the `homie-level` capability.
 
 
 ### temperature (optional)
