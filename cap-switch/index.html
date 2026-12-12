@@ -64,6 +64,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../cap-inputs/">Capability: Inputs</a>
                 </li>
               </ul>
@@ -109,6 +113,8 @@
     <li class="toctree-l4"><a class="reference internal" href="#auto-disable">auto-disable</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#auto-enable">auto-enable</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#combining-auto-disable-and-auto-enable">Combining auto-disable and auto-enable</a>
     </li>
         </ul>
     </li>
@@ -709,6 +715,11 @@ considered disabled after it is set to <code>false</code>. For details and examp
 </tr>
 </tbody>
 </table>
+<h4 id="combining-auto-disable-and-auto-enable">Combining auto-disable and auto-enable</h4>
+<p>Setting both <code>auto-disable</code> and <code>auto-enable</code> to nonzero values at the same time is
+valid, and makes the switch cycle on and off indefinitely -- a deliberate "blinking"
+mode, not a misconfiguration to guard against. For example, <code>auto-disable=5</code> and
+<code>auto-enable=2</code> makes the switch stay on for 5 seconds, then off for 2, repeating.</p>
 <h3 id="actions">Actions</h3>
 <p>A device implementing this profile can use the following actions (see also <a href="../cap-action/#homie-action10">homie-action/1/0</a>):</p>
 <table>

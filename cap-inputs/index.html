@@ -63,6 +63,10 @@
                 <li class="toctree-l1"><a class="reference internal" href="../cap-action/">Capability: Action</a>
                 </li>
               </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Capability: Inputs</a>
     <ul class="current">
@@ -188,7 +192,7 @@
 <p>Topics:</p>
 <pre><code>homie/5/living-light/$state               → &quot;ready&quot;
 homie/5/living-light/$description         → &quot;{... the above json doc ...}&quot;
-homie/5/living-light/living-motion/$profile/homie-sensor-presence/1 → &quot;0&quot;
+homie/5/living-light/living-motion/$profile/homie-input-presence/1 → &quot;0&quot;
 homie/5/living-light/living-motion/value  → &quot;false&quot;
 </code></pre>
 <h4 id="full-example">Full example</h4>
@@ -200,7 +204,7 @@ homie/5/living-light/living-motion/value  → &quot;false&quot;
   &quot;version&quot;: 7,
   &quot;nodes&quot;: {
 
-    &quot;livingroom&quot;: {
+    &quot;living-motion&quot;: {
       &quot;$profile&quot;: [&quot;homie-input-presence/1/0&quot;],
       &quot;name&quot;: &quot;Motion detected&quot;,
       &quot;properties&quot;: {
@@ -240,7 +244,7 @@ homie/5/living-light/living-motion/value  → &quot;false&quot;
 <p>Topics:</p>
 <pre><code>homie/5/living-light/$state                     → &quot;ready&quot;
 homie/5/living-light/$description               → &quot;{... the above json doc ...}&quot;
-homie/5/living-light/living-motion/$profile/homie-sensor-presence/1 → &quot;0&quot;
+homie/5/living-light/living-motion/$profile/homie-input-presence/1 → &quot;0&quot;
 homie/5/living-light/living-motion/value        → &quot;false&quot;
 homie/5/living-light/living-motion/raw          → &quot;true&quot;
 homie/5/living-light/living-motion/raw-topic    → &quot;homeassistant/sensor/some/topic&quot;
@@ -367,7 +371,7 @@ homie/5/living-light/living-motion/invert       → &quot;true&quot;
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../cap-action/" class="btn btn-neutral float-left" title="Capability: Action"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../cap-color/" class="btn btn-neutral float-left" title="Capability: Color"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../cap-sensors-numeric/" class="btn btn-neutral float-right" title="Capability: Sensor - Numeric">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -391,7 +395,7 @@ homie/5/living-light/living-motion/invert       → &quot;true&quot;
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../cap-action/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../cap-color/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../cap-sensors-numeric/" style="color: #fcfcfc">Next &raquo;</a></span>

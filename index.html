@@ -88,6 +88,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="cap-inputs/">Capability: Inputs</a>
                 </li>
               </ul>
@@ -168,7 +172,7 @@ unique name and publish it along with the device description.</p>
 </ol>
 <p>This structure allows for reuse of Capability profiles across different Device profiles</p>
 <h3 id="capability-profiles">Capability profiles</h3>
-<p>Capability profiles are defined on a node level. Each node represents a certain capability a device posesses which provides state or functionality via its properties.</p>
+<p>Capability profiles are defined on a node level. Each node represents a certain capability a device possesses which provides state or functionality via its properties.</p>
 <p>A Capability profile specifies the following:</p>
 <ul>
 <li>required properties; eg. a Dimmer MUST have a "brightness" property</li>
@@ -183,6 +187,7 @@ unique name and publish it along with the device description.</p>
 <ul>
 <li>Capabilities MAY have additional properties, unless specified otherwise.</li>
 <li>Each node represents an instantiation of a capability. There can be more than one of the same capability on a device (e.g. 2 button capability nodes for a wall switch with 2 buttons)</li>
+<li>A profile documented as "identical to [other profile] with modifications" inherits that other profile's required properties, optional properties, and actions in full; the listed modifications are the only differences, nothing else is implicitly dropped.</li>
 </ul>
 <h3 id="device-profiles">Device profiles</h3>
 <p>A device profile specifies the following:</p>
@@ -282,7 +287,11 @@ homie/5/[device]/[node]/$profile/power-switch/1 → "3"
 <li><code>power-switch</code>, versions <code>1.0</code> to <code>1.3</code></li>
 </ul>
 <p><strong>Note</strong>: to be able to use multiple profiles it is essential that there are no naming
-collissions between the properties used in each of the profiles.</p>
+collisions between the properties used in each of the profiles.</p>
+<p>A device profile's version implicitly pins the versions of the capability profiles it
+names in its own spec text. If a referenced capability profile later bumps its major
+version in a breaking way, the device profile referencing it must bump its own major
+version too, rather than silently carrying on referring to the old capability version.</p>
               
             </div>
           </div><footer>
@@ -331,5 +340,5 @@ collissions between the properties used in each of the profiles.</p>
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-03-12 14:27:22.290592+00:00
+Build Date UTC : 2026-12-12 12:45:17.437200+00:00
 -->

@@ -90,6 +90,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../cap-inputs/">Capability: Inputs</a>
                 </li>
               </ul>
@@ -142,18 +146,30 @@
               
                 <h1 id="capability-action">Capability: Action</h1>
 <p>This capability description describes a generic action node.</p>
+<p><strong>Unlike every other capability profile, <code>action</code> is never implemented stand-alone.</strong>
+It only ever exists as a device-level composition of actions contributed by the
+device's other nodes/capabilities (see <a href="#devices-vs-nodes">Devices vs Nodes</a> below) --
+a device profile, not a capability profile in isolation, decides what actions end up
+in an <code>action</code> node and what they're named.</p>
 <h2 id="action-introduction">Action introduction</h2>
 <p>An action is something that happens <strong>relative</strong> to the state of a device.</p>
 <p>What does that mean? Most of the homie convention is based on "state" that lives as 'retained' values on the MQTT bus. Interaction is done by modifying that state. For example a dimmer;</p>
 <ul>
-<li>pass <code>30</code> to the <code>set</code> attribute of the property that holds the curent state. This will set the <strong>absolute</strong> value of that dimmer to <code>30%</code>.</li>
-<li>pass <code>100</code> to the <code>set</code> attribute of the property that holds the curent state. This will set the <strong>absolute</strong> value of that dimmer to <code>100%</code>.</li>
+<li>pass <code>30</code> to the <code>set</code> attribute of the property that holds the current state. This will set the <strong>absolute</strong> value of that dimmer to <code>30%</code>.</li>
+<li>pass <code>100</code> to the <code>set</code> attribute of the property that holds the current state. This will set the <strong>absolute</strong> value of that dimmer to <code>100%</code>.</li>
 </ul>
 <p>However, not all interactions can be modeled that way. For example if we want to 'step-up' or 'step-down' the dimmer value. In either case the new state value will be relative to the previous state. For cases like this the <code>action</code> capability can be used.</p>
 <p><strong>Caution</strong>: the preferred way with Homie devices is to use state-based controls. Only use actions if there is no way to do it state-based. For example don't use actions <code>on</code>, <code>off</code>, and <code>toggle</code>, but model <code>on</code>/<code>off</code> as state, and only <code>toggle</code> as an action.</p>
 <h3 id="devices-vs-nodes">Devices vs Nodes</h3>
 <p>The actions typically apply to nodes. Hence the capability-profiles list the actions available for a node. However the action-node is usually implemented on a Device level. This allows the action to have a wider scope and be used for multiple nodes. For example a <code>level</code> capability has 2 actions; <code>step-up</code> and <code>step-down</code>. And a <code>power-switch</code> has a <code>toggle</code> action. So a <code>homie-light-dimmable</code> device gets all three actions; <code>step-up</code>, <code>step-down</code>, and <code>toggle</code>. The <code>step-up</code> and <code>step-down</code> actions act on the <code>brightness</code> node, while the <code>toggle</code> action acts on the <code>power</code> node.</p>
-<p>Devices can define additional actions not bound to a specific node. Additionally a device MAY rename actions in case of naming colissions.</p>
+<p>Devices can define additional actions not bound to a specific node. Additionally a device MAY rename actions in case of naming collisions.</p>
+<p>There is no runtime-discoverable mechanism mapping an <code>action</code> enum value back to the
+node/capability it affects -- a controller is expected to implement a specific device
+profile, not the generic <code>action</code> capability in isolation. So a device profile that
+merges actions from multiple capabilities, or renames one to avoid a collision, MUST
+document the resulting mapping in its own spec text (see
+<a href="../dev-light-dimmable/#action-optional"><code>homie-light-dimmable</code>'s action table</a> for an
+example of this).</p>
 <h3 id="examples">Examples</h3>
 <p>A Homie device with 1 node as an action.</p>
 <h4 id="example">Example</h4>
@@ -190,7 +206,7 @@ homie/5/my-light/actions/$profile/homie-action/1 → &quot;0&quot;
 <p>The profile name is: <code>homie-action/1/0</code>.</p>
 <h3 id="required-properties">Required properties</h3>
 <h4 id="action">action</h4>
-<p>The <code>acton</code> property (required) is the property of type <code>enum</code> that accepts commands.</p>
+<p>The <code>action</code> property (required) is the property of type <code>enum</code> that accepts commands.</p>
 <p>Actions that interact with other properties of a device SHOULD operate on <code>$target</code> attributes of those properties if present.</p>
 <table>
 <thead>
@@ -235,7 +251,7 @@ homie/5/my-light/actions/$profile/homie-action/1 → &quot;0&quot;
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../dev-shutter/" class="btn btn-neutral float-left" title="Device: Shutter"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../cap-inputs/" class="btn btn-neutral float-right" title="Capability: Inputs">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../cap-color/" class="btn btn-neutral float-right" title="Capability: Color">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -261,7 +277,7 @@ homie/5/my-light/actions/$profile/homie-action/1 → &quot;0&quot;
       <span><a href="../dev-shutter/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../cap-inputs/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../cap-color/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

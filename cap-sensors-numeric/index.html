@@ -64,6 +64,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../cap-inputs/">Capability: Inputs</a>
                 </li>
               </ul>
@@ -193,7 +197,7 @@
                 <h1 id="capability-sensor-numeric">Capability: Sensor - Numeric</h1>
 <p>This capability description describes a generic numeric sensor node, and derived unit-specific sensors.</p>
 <h2 id="numeric-sensors-introduction">Numeric sensors introduction</h2>
-<p>A sensor node measures a single sensor value. The value is published under the property <code>value</code>. The descriptions vary by the type of value measured. Depending on the type of sensor, some properties and/or requirements my vary.</p>
+<p>A sensor node measures a single sensor value. The value is published under the property <code>value</code>. The descriptions vary by the type of value measured. Depending on the type of sensor, some properties and/or requirements may vary.</p>
 <p>They are very strictly defined, allowing only for a single <code>unit</code> or <code>format</code> attribute. This allows MQTT based querying of specific sensor types, without having to parse the device description.</p>
 <h3 id="examples">Examples</h3>
 <p>A Homie device with 1 node as a temperature sensor.</p>
@@ -292,7 +296,7 @@ homie/5/supercar/engine-temp/factor     → &quot;0.555556&quot;
 profile takes this into account by allowing the (raw) value to be settable in those cases.</p>
 <p>For example;</p>
 <ul>
-<li>a virtual temperature sensor that is set by a controller as the averaga value of all temperature sensors in a room.</li>
+<li>a virtual temperature sensor that is set by a controller as the average value of all temperature sensors in a room.</li>
 <li>a virtual motion sensor called "ground-floor", that has state "presence" as long as any of the sensors on the ground floor is tripped.</li>
 </ul>
 <p>By implementing the optional <a href="#raw"><code>raw</code> property</a> the sensor values become settable, and hence the same profile can be used as a virtual sensor.</p>

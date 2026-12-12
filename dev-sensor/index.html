@@ -74,6 +74,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../cap-inputs/">Capability: Inputs</a>
                 </li>
               </ul>
@@ -128,6 +132,12 @@
 <p>This device description describes a sensor device containing one or more sensors.</p>
 <h2 id="sensor-introduction">Sensor introduction</h2>
 <p>A sensor is a device that contains one or more sensor capabilities. These devices come in many forms. Such as single sensors, multi-sensors, or virtual ones. Many actors also contain sensors capabilities. However sensor devices do generally not contain actor capabilities.</p>
+<p>A multi-sensor is not limited to multiple nodes on one device as shown below -- the
+Homie 5 convention also allows a bridge process to expose its sensors as a hierarchy
+of separate devices (a root device with <code>children</code>, each a <code>homie-sensor</code> device in
+its own right). Prefer separate child devices when the individual sensors have fully
+independent lifecycles (e.g. one can be unplugged while the others keep reporting);
+prefer multiple nodes on one device when they always come and go together.</p>
 <h2 id="profile-name">Profile name</h2>
 <p>The profile for this device is <code>homie-sensor/1/0</code>. It is located in the device description JSON document in the device level <code>$profile</code> attribute, and the <code>$profile</code> topic.</p>
 <h2 id="examples">Examples</h2>
