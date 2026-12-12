@@ -6,6 +6,13 @@ This device description describes a sensor device containing one or more sensors
 
 A sensor is a device that contains one or more sensor capabilities. These devices come in many forms. Such as single sensors, multi-sensors, or virtual ones. Many actors also contain sensors capabilities. However sensor devices do generally not contain actor capabilities.
 
+A multi-sensor is not limited to multiple nodes on one device as shown below -- the
+Homie 5 convention also allows a bridge process to expose its sensors as a hierarchy
+of separate devices (a root device with `children`, each a `homie-sensor` device in
+its own right). Prefer separate child devices when the individual sensors have fully
+independent lifecycles (e.g. one can be unplugged while the others keep reporting);
+prefer multiple nodes on one device when they always come and go together.
+
 ## Profile name
 
 The profile for this device is `homie-sensor/1/0`. It is located in the device description JSON document in the device level `$profile` attribute, and the `$profile` topic.
