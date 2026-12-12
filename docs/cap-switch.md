@@ -316,6 +316,13 @@ type | `float` |
 format | "`0:`" | Value must be 0 or more. If `0` the auto-enable behaviour is disabled.
 unit | `"s"` | The time is provided in seconds
 
+#### Combining auto-disable and auto-enable
+
+Setting both `auto-disable` and `auto-enable` to nonzero values at the same time is
+valid, and makes the switch cycle on and off indefinitely -- a deliberate "blinking"
+mode, not a misconfiguration to guard against. For example, `auto-disable=5` and
+`auto-enable=2` makes the switch stay on for 5 seconds, then off for 2, repeating.
+
 ### Actions
 
 A device implementing this profile can use the following actions (see also [homie-action/1/0](cap-action.md#homie-action10)):
