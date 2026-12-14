@@ -146,6 +146,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#homie-sensor-humidity10">homie-sensor-humidity/1/0</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#homie-sensor-count10">homie-sensor-count/1/0</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#unit-conversions">Unit conversions</a>
     </li>
     </ul>
@@ -647,6 +649,19 @@ following modifications:</p>
 <li>the <code>unit</code> attribute of the <code>value</code> property MUST be <code>"%"</code>.</li>
 </ul>
 <p>Converting the value into other units for display is considered a <a href="#unit-conversions">UI responsibility</a>.</p>
+<h2 id="homie-sensor-count10">homie-sensor-count/1/0</h2>
+<p>Counts a number of discrete events or occurrences, eg. a power-failure counter, a
+button-press counter, or a door-open counter.</p>
+<p>The profile name is: <code>homie-sensor-count/1/0</code></p>
+<p>The implementation is identical to the <a href="#homie-sensor-numeric10"><code>homie-sensor-numeric/1/0</code></a> capability with the
+following modifications:</p>
+<ul>
+<li>the <code>unit</code> attribute of the <code>value</code> property MUST be <code>"#"</code>.</li>
+<li>the <code>format</code> attribute of the <code>value</code> property MUST specify a step-size of <code>1</code> (eg.
+  <code>"::1"</code>), so that a count is always a whole number. If given, the minimum and maximum
+  constraints in the format MUST also be whole numbers.</li>
+</ul>
+<p>Converting the value into other units for display is considered a <a href="#unit-conversions">UI responsibility</a>.</p>
 <h2 id="unit-conversions">Unit conversions</h2>
 <p>The reported values will always be in the specified unit as defined by the profile. Formatting them
 for display to the user is considered a UI responsibility.</p>
@@ -682,7 +697,7 @@ using the <code>offset</code> and <code>factor</code> properties.</p>
 <td><code>L</code></td>
 <td><code>m³</code></td>
 <td>0</td>
-<td>0.001</td>
+<td>1000</td>
 </tr>
 <tr>
 <td><code>homie-sensor-volt/1/0</code></td>
@@ -703,7 +718,7 @@ using the <code>offset</code> and <code>factor</code> properties.</p>
 <td><code>W</code></td>
 <td><code>kW</code></td>
 <td>0</td>
-<td>0.001</td>
+<td>1000</td>
 </tr>
 <tr>
 <td><code>homie-sensor-energy/1/0</code></td>
@@ -799,16 +814,9 @@ using the <code>offset</code> and <code>factor</code> properties.</p>
 <tr>
 <td><code>homie-sensor-pressure/1/0</code></td>
 <td><code>Pa</code></td>
-<td><code>psi</code></td>
-<td>0</td>
-<td>6894.76</td>
-</tr>
-<tr>
-<td><code>homie-sensor-pressure/1/0</code></td>
-<td><code>Pa</code></td>
 <td><code>atm</code></td>
 <td>0</td>
-<td>101.325</td>
+<td>101325</td>
 </tr>
 <tr>
 <td><code>homie-sensor-light/1/0</code></td>
@@ -848,6 +856,13 @@ using the <code>offset</code> and <code>factor</code> properties.</p>
 <tr>
 <td><code>homie-sensor-humidity/1/0</code></td>
 <td><code>%</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>homie-sensor-count/1/0</code></td>
+<td><code>#</code></td>
 <td></td>
 <td></td>
 <td></td>
