@@ -426,6 +426,24 @@ following modifications:
 Converting the value into other units for display is considered a [UI responsibility](#unit-conversions).
 
 
+## homie-sensor-count/1/0
+
+Counts a number of discrete events or occurrences, eg. a power-failure counter, a
+button-press counter, or a door-open counter.
+
+The profile name is: `homie-sensor-count/1/0`
+
+The implementation is identical to the [`homie-sensor-numeric/1/0`](#homie-sensor-numeric10) capability with the
+following modifications:
+
+- the `unit` attribute of the `value` property MUST be `"#"`.
+- the `format` attribute of the `value` property MUST specify a step-size of `1` (eg.
+  `"::1"`), so that a count is always a whole number. If given, the minimum and maximum
+  constraints in the format MUST also be whole numbers.
+
+Converting the value into other units for display is considered a [UI responsibility](#unit-conversions).
+
+
 ## Unit conversions
 
 The reported values will always be in the specified unit as defined by the profile. Formatting them
@@ -463,3 +481,4 @@ Profile                        | Unit  | Raw unit | offset | factor
 `homie-sensor-gas-ch4/1/0`     | `ppm` | | |
 `homie-sensor-gas-voc/1/0`     | `ppm` | | |
 `homie-sensor-humidity/1/0`    | `%`   | | |
+`homie-sensor-count/1/0`       | `#`   | | |

@@ -79,5 +79,6 @@ gas-co2     |[homie-sensor-gas-co2](cap-sensors-numeric.md#homie-sensor-gas-co21
 gas-ch4     |[homie-sensor-gas-ch4](cap-sensors-numeric.md#homie-sensor-gas-ch410) | no | no
 gas-voc     |[homie-sensor-gas-voc](cap-sensors-numeric.md#homie-sensor-gas-voc10) | no | no
 humidity    |[homie-sensor-humidity](cap-sensors-numeric.md#homie-sensor-humidity10) | no | no
+count       |[homie-sensor-count](cap-sensors-numeric.md#homie-sensor-count10) | no | no
 
 Additional nodes MAY be added to the device.
