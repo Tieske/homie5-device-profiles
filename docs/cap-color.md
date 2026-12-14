@@ -6,6 +6,10 @@ This capability description describes a color node.
 
 A color node represents the color output of an actor, such as a light.
 
+**This is just the standard Homie 5 `color` datatype, with one added constraint: `rgb`
+MUST be one of the listed `format`s** (the core spec only requires at least one of
+`rgb`/`hsv`/`xyz`).
+
 ### Examples
 
 A Homie device with 1 node as a color.
