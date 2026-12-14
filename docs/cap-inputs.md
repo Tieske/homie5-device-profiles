@@ -23,8 +23,8 @@ The sensors are [listed below](#input-capability-list), with their equivalent "i
 * the profile name uses "input" instead of "sensor", so a generic sensor has profile name
   "`homie-sensor-numeric/1/0`", and a generic input has profile name "`homie-input-numeric/1/0`"
 * an input must always be able to accept a value, as such either:
-    - if there is no `raw` property then the `value` property MUST be settable, or
-    - the `raw` property MUST be present and settable, or
+    - the `value` property MUST be settable, OR
+    - the `raw` property MUST be present and settable, OR
     - the `raw-topic` property MUST be present and settable
 
 ### Examples
