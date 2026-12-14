@@ -159,6 +159,7 @@ Input capability          | based on sensor type
 `homie-input-gas-ch4`     |[`homie-sensor-gas-ch4`](cap-sensors-numeric.md#homie-sensor-gas-ch410)
 `homie-input-gas-voc`     |[`homie-sensor-gas-voc`](cap-sensors-numeric.md#homie-sensor-gas-voc10)
 `homie-input-humidity`    |[`homie-sensor-humidity`](cap-sensors-numeric.md#homie-sensor-humidity10)
+`homie-input-count`       |[`homie-sensor-count`](cap-sensors-numeric.md#homie-sensor-count10)
 
 
 ### Binary inputs
