@@ -434,29 +434,29 @@ for display to the user is considered a UI responsibility.
 Unit conversions for raw-values (coming in via the `raw` or `raw-topic` properties) can be done
 using the `offset` and `factor` properties.
 
-Profile                        | Unit  | Raw unit | delta | factor
--------------------------------|-------|----------|-------|-------
-`homie-sensor-temperature/1/0` | `°C`  | `°F`     | -32   | 0.555556 (== 5/9)
-`homie-sensor-volume/1/0`      | `L`   | `gal`    | 0     | 3.78541
-`homie-sensor-volume/1/0`      | `L`   | `m³`     | 0     | 0.001
+Profile                        | Unit  | Raw unit | offset | factor
+-------------------------------|-------|----------|--------|-------
+`homie-sensor-temperature/1/0` | `°C`  | `°F`     | -32    | 0.555556 (== 5/9)
+`homie-sensor-volume/1/0`      | `L`   | `gal`    | 0      | 3.78541
+`homie-sensor-volume/1/0`      | `L`   | `m³`     | 0      | 0.001
 `homie-sensor-volt/1/0`        | `V`   | | |
 `homie-sensor-current/1/0`     | `A`   | | |
-`homie-sensor-power/1/0`       | `W`   | `kW`     | 0     | 0.001
-`homie-sensor-energy/1/0`      | `kWh` | `kJ`     | 0     | 0.0002778
-`homie-sensor-energy/1/0`      | `kWh` | `kcal`   | 0     | 0.0011622
-`homie-sensor-frequency/1/0`   | `Hz`  | `rpm`    | 0     | 0.01666667 (== 1/60)
+`homie-sensor-power/1/0`       | `W`   | `kW`     | 0      | 0.001
+`homie-sensor-energy/1/0`      | `kWh` | `kJ`     | 0      | 0.0002778
+`homie-sensor-energy/1/0`      | `kWh` | `kcal`   | 0      | 0.0011622
+`homie-sensor-frequency/1/0`   | `Hz`  | `rpm`    | 0      | 0.01666667 (== 1/60)
 `homie-sensor-battery/1/0`     | `%`   | | |
-`homie-sensor-distance/1/0`    | `m`   | `cm`     | 0     | 0.01
-`homie-sensor-distance/1/0`    | `m`   | `km`     | 0     | 1000
-`homie-sensor-distance/1/0`    | `m`   | `ft`     | 0     | 0.3048
-`homie-sensor-distance/1/0`    | `m`   | `in`     | 0     | 0.0254
-`homie-sensor-distance/1/0`    | `m`   | `mi`     | 0     | 1609.3
-`homie-sensor-speed/1/0`       | `m/s` | `kn`     | 0     | 0.514444
-`homie-sensor-speed/1/0`       | `m/s` | `km/h`   | 0     | 0.277778
-`homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0     | 6894.76
-`homie-sensor-pressure/1/0`    | `Pa`  | `bar`    | 0     | 100000
-`homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0     | 6894.76
-`homie-sensor-pressure/1/0`    | `Pa`  | `atm`    | 0     | 101.325
+`homie-sensor-distance/1/0`    | `m`   | `cm`     | 0      | 0.01
+`homie-sensor-distance/1/0`    | `m`   | `km`     | 0      | 1000
+`homie-sensor-distance/1/0`    | `m`   | `ft`     | 0      | 0.3048
+`homie-sensor-distance/1/0`    | `m`   | `in`     | 0      | 0.0254
+`homie-sensor-distance/1/0`    | `m`   | `mi`     | 0      | 1609.3
+`homie-sensor-speed/1/0`       | `m/s` | `kn`     | 0      | 0.514444
+`homie-sensor-speed/1/0`       | `m/s` | `km/h`   | 0      | 0.277778
+`homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0      | 6894.76
+`homie-sensor-pressure/1/0`    | `Pa`  | `bar`    | 0      | 100000
+`homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0      | 6894.76
+`homie-sensor-pressure/1/0`    | `Pa`  | `atm`    | 0      | 101.325
 `homie-sensor-light/1/0`       | `lx`  | | |
 `homie-sensor-gas-co/1/0`      | `ppm` | | |
 `homie-sensor-gas-co2/1/0`     | `ppm` | | |
