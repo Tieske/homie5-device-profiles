@@ -456,10 +456,10 @@ Profile                        | Unit  | Raw unit | offset | factor
 -------------------------------|-------|----------|--------|-------
 `homie-sensor-temperature/1/0` | `°C`  | `°F`     | -32    | 0.555556 (== 5/9)
 `homie-sensor-volume/1/0`      | `L`   | `gal`    | 0      | 3.78541
-`homie-sensor-volume/1/0`      | `L`   | `m³`     | 0      | 0.001
+`homie-sensor-volume/1/0`      | `L`   | `m³`     | 0      | 1000
 `homie-sensor-volt/1/0`        | `V`   | | |
 `homie-sensor-current/1/0`     | `A`   | | |
-`homie-sensor-power/1/0`       | `W`   | `kW`     | 0      | 0.001
+`homie-sensor-power/1/0`       | `W`   | `kW`     | 0      | 1000
 `homie-sensor-energy/1/0`      | `kWh` | `kJ`     | 0      | 0.0002778
 `homie-sensor-energy/1/0`      | `kWh` | `kcal`   | 0      | 0.0011622
 `homie-sensor-frequency/1/0`   | `Hz`  | `rpm`    | 0      | 0.01666667 (== 1/60)
@@ -473,8 +473,7 @@ Profile                        | Unit  | Raw unit | offset | factor
 `homie-sensor-speed/1/0`       | `m/s` | `km/h`   | 0      | 0.277778
 `homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0      | 6894.76
 `homie-sensor-pressure/1/0`    | `Pa`  | `bar`    | 0      | 100000
-`homie-sensor-pressure/1/0`    | `Pa`  | `psi`    | 0      | 6894.76
-`homie-sensor-pressure/1/0`    | `Pa`  | `atm`    | 0      | 101.325
+`homie-sensor-pressure/1/0`    | `Pa`  | `atm`    | 0      | 101325
 `homie-sensor-light/1/0`       | `lx`  | | |
 `homie-sensor-gas-co/1/0`      | `ppm` | | |
 `homie-sensor-gas-co2/1/0`     | `ppm` | | |
