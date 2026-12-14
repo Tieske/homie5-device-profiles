@@ -145,6 +145,12 @@
                 <h1 id="capability-inputs">Capability: Inputs</h1>
 <p>This capability description describes an input node, which is derived from the numeric and binary sensor capabilities.</p>
 <h2 id="input-introduction">Input introduction</h2>
+<p>An input is functionally a regular Homie property -- just a stricter one: fixed
+unit/datatype/format per type, same as the sensor profiles it mirrors. It also
+inherits two capabilities a plain settable property doesn't have: calibration
+(<code>offset</code>/<code>factor</code> for numeric inputs, <code>invert</code> for binary ones), and, via the
+optional <code>raw-topic</code>, the ability to subscribe to and follow a remote MQTT topic
+on its own instead of requiring an explicit <code>set</code> from a controller every time.</p>
 <p>Inputs are related to sensors. They are to be used in devices that take a specific value as an input to operate, yet do not have their own sensors. For example:</p>
 <ul>
 <li>a thermostat taking a temperature sensor as input</li>
@@ -156,8 +162,8 @@
 <li>the profile name uses "input" instead of "sensor", so a generic sensor has profile name
   "<code>homie-sensor-numeric/1/0</code>", and a generic input has profile name "<code>homie-input-numeric/1/0</code>"</li>
 <li>an input must always be able to accept a value, as such either:<ul>
-<li>if there is no <code>raw</code> property then the <code>value</code> property MUST be settable, or</li>
-<li>the <code>raw</code> property MUST be present and settable, or</li>
+<li>the <code>value</code> property MUST be settable, OR</li>
+<li>the <code>raw</code> property MUST be present and settable, OR</li>
 <li>the <code>raw-topic</code> property MUST be present and settable</li>
 </ul>
 </li>
