@@ -4,6 +4,13 @@ This capability description describes an input node, which is derived from the n
 
 ## Input introduction
 
+An input is functionally a regular Homie property -- just a stricter one: fixed
+unit/datatype/format per type, same as the sensor profiles it mirrors. It also
+inherits two capabilities a plain settable property doesn't have: calibration
+(`offset`/`factor` for numeric inputs, `invert` for binary ones), and, via the
+optional `raw-topic`, the ability to subscribe to and follow a remote MQTT topic
+on its own instead of requiring an explicit `set` from a controller every time.
+
 Inputs are related to sensors. They are to be used in devices that take a specific value as an input to operate, yet do not have their own sensors. For example:
 
 - a thermostat taking a temperature sensor as input
