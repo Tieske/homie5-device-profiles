@@ -70,16 +70,21 @@ Note: devices MAY have additional Capabilities and/or Nodes, unless specified ot
 The way the profile is announced is 2 fold. It is advertized using a Homie MQTT topic, as well as in the JSON description document.
 The components of the profile consist of the profile name, as well as the supported version (major+minor).
 
-### Capability advertizing
+### Capability and device advertizing
 
-The `node` level attribute where to publish the profile in use is: `$profile`.
+The attribute where to publish the profile in use is: `$profile`, both at the `node` level
+(for capability profiles) and at the `device` level (for device profiles). The mechanism is
+identical at both levels; only where it's published differs.
 
-The topic will have the name and the major version number, where the value contains the minor version number;
+The topic will have the name and the major version number, where the value contains the minor
+version number;
 
-    homie/5/[device]/[node]/$profile/[profile]/[maj] → "[min]"
+    homie/5/[device]/[node]/$profile/[profile]/[maj] → "[min]"    (capability, on a node)
+    homie/5/[device]/$profile/[profile]/[maj] → "[min]"           (device, on the device itself)
 
 
-The device description JSON document, in the node-object;
+The device description JSON document carries the same `$profile` key, either nested in the
+node-object, or at the top level for the device itself;
 
 ```json
   {
@@ -90,7 +95,8 @@ The device description JSON document, in the node-object;
 ```
 **Note**: in the JSON document the `$profile` property holds an `array` value, not a single string. See [versioning](#versioning) below.
 
-So for a `homie-sensor-temperature`, version `1.3`, documented as `homie-sensor-temperature/1/3` the capability would be advertized as:
+So for a `homie-sensor-temperature` capability, version `1.3`, documented as
+`homie-sensor-temperature/1/3`, a node implementing it would be advertized as:
 
     homie/5/[device]/[node]/$profile/homie-sensor-temperature/1 → "3"
 
@@ -102,27 +108,8 @@ So for a `homie-sensor-temperature`, version `1.3`, documented as `homie-sensor-
   }
 ```
 
-### Device advertizing
-
-The `device` level attribute where to publish the profile in use is: `$profile`.
-
-The topic will have the name and the major version number, where the value contains the minor version number;
-
-    homie/5/[device]/$profile/[profile]/[maj] → "[min]"
-
-
-The device description JSON document, at the top level;
-
-```json
-  {
-    ...,
-    "$profile": ["[profile]/[maj]/[min]"],
-    ...
-  }
-```
-**Note**: same as the capability's `$profile`, this holds an `array` value, not a single string. See [versioning](#versioning) below.
-
-So for a `homie-light-dimmable`, version `1.0`, documented as `homie-light-dimmable/1/0` the device would be advertized as:
+And for a `homie-light-dimmable` device, version `1.0`, documented as
+`homie-light-dimmable/1/0`, the device itself would be advertized as:
 
     homie/5/[device]/$profile/homie-light-dimmable/1 → "0"
 
