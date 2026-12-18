@@ -1,5 +1,18 @@
 # Introduction to Homie Profiles
 
+## Homie extension
+
+This project is itself a [Homie](https://homieiot.github.io/) extension, targeting Homie 5: it
+adds the `$profile` attribute described below to devices, nodes and/or properties.
+
+- **Extension id**: `nl.thijsschreijer.profiles`
+- **Version**: `1.0`
+
+This versions the `$profile` mechanism itself, independently of any individual capability or
+device profile's own version (see [Versioning](#versioning) below). A device implementing any
+profile from this project MUST list this extension, packed as `nl.thijsschreijer.profiles:1.0`,
+in its `$description.extensions` array.
+
 ## Abstract
 
 This document aims to list a set of predefined device and capability profiles to be used in IoT and home automation scenarios.
