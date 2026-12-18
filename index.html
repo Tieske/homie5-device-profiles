@@ -56,9 +56,9 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#advertizing">Advertizing</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#capability-advertizing">Capability advertizing</a>
+    <li class="toctree-l3"><a class="reference internal" href="#capability-and-device-advertizing">Capability and device advertizing</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#capability-searching">Capability searching</a>
+    <li class="toctree-l3"><a class="reference internal" href="#searching">Searching</a>
     </li>
         </ul>
     </li>
@@ -204,12 +204,17 @@ unique name and publish it along with the device description.</p>
 <h2 id="advertizing">Advertizing</h2>
 <p>The way the profile is announced is 2 fold. It is advertized using a Homie MQTT topic, as well as in the JSON description document.
 The components of the profile consist of the profile name, as well as the supported version (major+minor).</p>
-<h3 id="capability-advertizing">Capability advertizing</h3>
-<p>The <code>node</code> level attribute where to publish the profile in use is: <code>$profile</code>.</p>
-<p>The topic will have the name and the major version number, where the value contains the minor version number;</p>
-<pre><code>homie/5/[device]/[node]/$profile/[profile]/[maj] → "[min]"
+<h3 id="capability-and-device-advertizing">Capability and device advertizing</h3>
+<p>The attribute where to publish the profile in use is: <code>$profile</code>, both at the <code>node</code> level
+(for capability profiles) and at the <code>device</code> level (for device profiles). The mechanism is
+identical at both levels; only where it's published differs.</p>
+<p>The topic will have the name and the major version number, where the value contains the minor
+version number;</p>
+<pre><code>homie/5/[device]/[node]/$profile/[profile]/[maj] → "[min]"    (capability, on a node)
+homie/5/[device]/$profile/[profile]/[maj] → "[min]"           (device, on the device itself)
 </code></pre>
-<p>The device description JSON document, in the node-object;</p>
+<p>The device description JSON document carries the same <code>$profile</code> key, either nested in the
+node-object, or at the top level for the device itself;</p>
 <pre><code class="language-json">  {
     ...,
     &quot;$profile&quot;: [&quot;[profile]/[maj]/[min]&quot;],
@@ -217,7 +222,8 @@ The components of the profile consist of the profile name, as well as the suppor
   }
 </code></pre>
 <p><strong>Note</strong>: in the JSON document the <code>$profile</code> property holds an <code>array</code> value, not a single string. See <a href="#versioning">versioning</a> below.</p>
-<p>So for a <code>homie-sensor-temperature</code>, version <code>1.3</code>, documented as <code>homie-sensor-temperature/1/3</code> the capability would be advertized as:</p>
+<p>So for a <code>homie-sensor-temperature</code> capability, version <code>1.3</code>, documented as
+<code>homie-sensor-temperature/1/3</code>, a node implementing it would be advertized as:</p>
 <pre><code>homie/5/[device]/[node]/$profile/homie-sensor-temperature/1 → "3"
 </code></pre>
 <pre><code class="language-json">  {
@@ -226,9 +232,19 @@ The components of the profile consist of the profile name, as well as the suppor
     ...
   }
 </code></pre>
-<h3 id="capability-searching">Capability searching</h3>
-<p>For controllers looking to find a specific type of device they are compatible with, they can use the
-published MQTT topic to query for the specific capabilities. For example:</p>
+<p>And for a <code>homie-light-dimmable</code> device, version <code>1.0</code>, documented as
+<code>homie-light-dimmable/1/0</code>, the device itself would be advertized as:</p>
+<pre><code>homie/5/[device]/$profile/homie-light-dimmable/1 → "0"
+</code></pre>
+<pre><code class="language-json">  {
+    ...,
+    &quot;$profile&quot;: [&quot;homie-light-dimmable/1/0&quot;],
+    ...
+  }
+</code></pre>
+<h3 id="searching">Searching</h3>
+<p>For controllers looking to find a specific type of device or capability they are compatible with, they can use the
+published MQTT topic to query for them. For example:</p>
 <table>
 <thead>
 <tr>
@@ -249,14 +265,22 @@ published MQTT topic to query for the specific capabilities. For example:</p>
 <td><code>homie/5/*/*/$profile/homie-sensor-temperature/2</code></td>
 <td>Will return all <code>homie-sensor-temperature</code> capabilities compatible with version <code>2</code></td>
 </tr>
+<tr>
+<td><code>homie/5/*/$profile/homie-light-dimmable/*</code></td>
+<td>Will return all <code>homie-light-dimmable</code> devices</td>
+</tr>
+<tr>
+<td><code>homie/5/*/$profile/homie-light-dimmable/1</code></td>
+<td>Will return all <code>homie-light-dimmable</code> devices compatible with version <code>1</code></td>
+</tr>
 </tbody>
 </table>
 <p>By parsing the returned topics and values, all relevant data can be extracted:</p>
 <ul>
 <li>device id</li>
-<li>node id</li>
-<li>supported capability major version</li>
-<li>supported capability minor version</li>
+<li>node id (capability searches only)</li>
+<li>supported profile major version</li>
+<li>supported profile minor version</li>
 </ul>
 <h2 id="versioning">Versioning</h2>
 <p>Versioning is based on SemVer and is only done using the major and minor version components. This is because the profiles are
@@ -340,5 +364,5 @@ version too, rather than silently carrying on referring to the old capability ve
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-14 20:17:18.742903+00:00
+Build Date UTC : 2026-12-18 21:44:07.067039+00:00
 -->
