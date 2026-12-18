@@ -102,23 +102,57 @@ So for a `homie-sensor-temperature`, version `1.3`, documented as `homie-sensor-
   }
 ```
 
-### Capability searching
+### Device advertizing
 
-For controllers looking to find a specific type of device they are compatible with, they can use the
-published MQTT topic to query for the specific capabilities. For example:
+The `device` level attribute where to publish the profile in use is: `$profile`.
+
+The topic will have the name and the major version number, where the value contains the minor version number;
+
+    homie/5/[device]/$profile/[profile]/[maj] → "[min]"
+
+
+The device description JSON document, at the top level;
+
+```json
+  {
+    ...,
+    "$profile": ["[profile]/[maj]/[min]"],
+    ...
+  }
+```
+**Note**: same as the capability's `$profile`, this holds an `array` value, not a single string. See [versioning](#versioning) below.
+
+So for a `homie-light-dimmable`, version `1.0`, documented as `homie-light-dimmable/1/0` the device would be advertized as:
+
+    homie/5/[device]/$profile/homie-light-dimmable/1 → "0"
+
+```json
+  {
+    ...,
+    "$profile": ["homie-light-dimmable/1/0"],
+    ...
+  }
+```
+
+### Searching
+
+For controllers looking to find a specific type of device or capability they are compatible with, they can use the
+published MQTT topic to query for them. For example:
 
 Topic subscription | result
 -------------------|--------
 `homie/5/*/*/$profile/homie-sensor-temperature/*` | Will return all `homie-sensor-temperature` capabilities
 `homie/5/mydevice/*/$profile/homie-sensor-temperature/*` | Will return all `homie-sensor-temperature` capabilities of device `mydevice`
 `homie/5/*/*/$profile/homie-sensor-temperature/2` | Will return all `homie-sensor-temperature` capabilities compatible with version `2`
+`homie/5/*/$profile/homie-light-dimmable/*` | Will return all `homie-light-dimmable` devices
+`homie/5/*/$profile/homie-light-dimmable/1` | Will return all `homie-light-dimmable` devices compatible with version `1`
 
 By parsing the returned topics and values, all relevant data can be extracted:
 
 - device id
-- node id
-- supported capability major version
-- supported capability minor version
+- node id (capability searches only)
+- supported profile major version
+- supported profile minor version
 
 
 
