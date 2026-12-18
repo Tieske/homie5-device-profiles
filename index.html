@@ -42,6 +42,8 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Introduction to Homie Profiles</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#homie-extension">Homie extension</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#abstract">Abstract</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#goals">Goals</a>
@@ -143,6 +145,17 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="introduction-to-homie-profiles">Introduction to Homie Profiles</h1>
+<h2 id="homie-extension">Homie extension</h2>
+<p>This project is itself a <a href="https://homieiot.github.io/">Homie</a> extension, targeting Homie 5: it
+adds the <code>$profile</code> attribute described below to devices, nodes and/or properties.</p>
+<ul>
+<li><strong>Extension id</strong>: <code>nl.thijsschreijer.profiles</code></li>
+<li><strong>Version</strong>: <code>1.0</code></li>
+</ul>
+<p>This versions the <code>$profile</code> mechanism itself, independently of any individual capability or
+device profile's own version (see <a href="#versioning">Versioning</a> below). A device implementing any
+profile from this project MUST list this extension, packed as <code>nl.thijsschreijer.profiles:1.0</code>,
+in its <code>$description.extensions</code> array.</p>
 <h2 id="abstract">Abstract</h2>
 <p>This document aims to list a set of predefined device and capability profiles to be used in IoT and home automation scenarios.
 Where the <a href="https://homieiot.github.io/">Homie Convention</a> provides a standardized way for device discovery, descriptions,
@@ -364,5 +377,5 @@ version too, rather than silently carrying on referring to the old capability ve
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-18 21:44:07.067039+00:00
+Build Date UTC : 2026-12-18 21:47:57.018651+00:00
 -->
