@@ -97,10 +97,10 @@ This device-profile implements the following nodes and capability-profiles:
 Node-ID | Capability-Profile | required | additional<br/>requirements
 -|-|-|-
 power | [homie-power-switch/1/0](cap-switch.md#homie-power-switch10) | yes | yes
-brightness | [homie-level/1/0](cap-level.md#homie-level10) | no (see note) | yes
+brightness | [homie-level/1/0](cap-level.md#homie-level10) | conditional | yes
 color | [homie-color/1/0](cap-color.md#homie-color10) | no | yes
 temperature | [homie-level/1/0](cap-level.md#homie-level10) | no | yes
-mode | n.a. | no (see note) | yes
+mode | n.a. | conditional | yes
 action | [homie-action/1/0](cap-action.md#homie-action10) | no | yes
 startup | n.a. | no | yes
 
