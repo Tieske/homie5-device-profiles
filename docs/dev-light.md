@@ -133,6 +133,15 @@ If present, the color node MUST conform to the following additional requirements
 - The [`mode`](#mode-optional) node's `value` format MUST include `color`.
 - Setting `color`'s `value` property MUST NOT affect `brightness`, `temperature`, or `mode`. They are independent -- see [Device logic](#device-logic).
 
+### temperature (optional)
+
+The temperature node MUST conform to the following additional requirements:
+
+- The `unit` attribute of the `value` property MUST be set to `K` (Kelvin).
+- The [`brightness`](#brightness-optional) node MUST also be present.
+- The [`mode`](#mode-optional) node's `value` format MUST include `white`.
+- Setting `temperature`'s `value` property MUST NOT affect `brightness`, `color`, or `mode`. They are independent -- see [Device logic](#device-logic).
+
 #### Emulating temperature with color
 
 A device with `color` but no `temperature` node MAY support a white-temperature setpoint by converting a Kelvin value to an equivalent RGB color before it reaches the `color` node's `value` property -- whether that conversion is done by the device itself, or by a controller/app before it sends the `set` command.
@@ -164,22 +173,7 @@ blue:
   b = max(0, min(255, b))
 ```
 
-`r`, `g`, `b` (clamped to `0-255`) are the final `rgb` value -- no rounding needed, `rgb` payloads are floats.
-
-A device (or controller) performing this emulation:
-
-- MUST still express the setpoint through the `color` node's `value`, not `temperature`.
-- MUST NOT advertise a `temperature` node if the device has no dedicated white-temperature hardware.
-- SHOULD apply the resulting color at the same brightness as before the change, consistent with [`homie-color/1/0`'s brightness exclusion](cap-color.md#brightness-exclusion).
-
-### temperature (optional)
-
-The temperature node MUST conform to the following additional requirements:
-
-- The `unit` attribute of the `value` property MUST be set to `K` (Kelvin).
-- The [`brightness`](#brightness-optional) node MUST also be present.
-- The [`mode`](#mode-optional) node's `value` format MUST include `white`.
-- Setting `temperature`'s `value` property MUST NOT affect `brightness`, `color`, or `mode`. They are independent -- see [Device logic](#device-logic).
+`r`, `g`, `b` (clamped to `0-255`) are the final `rgb` value.
 
 ### mode (optional)
 
