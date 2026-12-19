@@ -142,11 +142,6 @@
               
                 <h1 id="capability-action">Capability: Action</h1>
 <p>This capability description describes a generic action node.</p>
-<p><strong>Unlike every other capability profile, <code>action</code> is never implemented stand-alone.</strong>
-It only ever exists as a device-level composition of actions contributed by the
-device's other nodes/capabilities (see <a href="#devices-vs-nodes">Devices vs Nodes</a> below) --
-a device profile, not a capability profile in isolation, decides what actions end up
-in an <code>action</code> node and what they're named.</p>
 <h2 id="action-introduction">Action introduction</h2>
 <p>An action is something that happens <strong>relative</strong> to the state of a device.</p>
 <p>What does that mean? Most of the homie convention is based on "state" that lives as 'retained' values on the MQTT bus. Interaction is done by modifying that state. For example a dimmer;</p>
