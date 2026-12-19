@@ -93,34 +93,34 @@ This uses Tanner Helland's blackbody-radiation approximation. It is not colorime
 
 **Supported range**: 2000 K - 6500 K (warm white to daylight). Values outside this range MAY be clamped to the nearest bound before conversion.
 
-**Conversion**: given a Kelvin value `K`, let `t = K / 100`. Compute each channel as a fraction in `[0, 1]`, then scale to the color node's value range (e.g. `0-255`):
+**Conversion**: given a Kelvin value `K`, compute each channel directly in Homie's `rgb` range of `0-255`:
 
 ```
 red:
-  if t <= 66:
-    r = 1
+  if K <= 6600:
+    r = 255
   else:
-    r = 1.29293618607 * (t - 60) ^ -0.1332047592
-  r = max(0, min(1, r))
+    r = 329.698727446 * ((K - 6000) / 100) ^ -0.1332047592
+  r = max(0, min(255, r))
 
 green:
-  if t <= 66:
-    g = 0.39008157876 * ln(t) - 0.63184144378
+  if K <= 6600:
+    g = 99.4708025861 * ln(K / 100) - 161.1195681661
   else:
-    g = 1.12989086089 * (t - 60) ^ -0.0755148492
-  g = max(0, min(1, g))
+    g = 288.1221695283 * ((K - 6000) / 100) ^ -0.0755148492
+  g = max(0, min(255, g))
 
 blue:
-  if t >= 66:
-    b = 1
-  else if t <= 19:
+  if K >= 6600:
+    b = 255
+  else if K <= 1900:
     b = 0
   else:
-    b = 0.54320678911 * ln(t - 10) - 1.19625408914
-  b = max(0, min(1, b))
+    b = 138.5177312231 * ln((K - 1000) / 100) - 305.0447927307
+  b = max(0, min(255, b))
 ```
 
-Multiply `r`, `g`, `b` by the color node's maximum channel value (e.g. `255`) and round to the nearest integer to get the final color value.
+Round `r`, `g`, `b` to the nearest integer to get the final `rgb` value.
 
 A device (or controller) performing this emulation:
 
