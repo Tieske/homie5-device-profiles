@@ -31,8 +31,14 @@ Description:
       ...
     },
     "color": {
-      "$profile": ["homie-color/1/0"],
-      ...
+      "properties": {
+        "value": {
+          "settable": true,
+          "retained": true,
+          "datatype": "color",
+          "format": "rgb"
+        }
+      }
     },
     "temperature": {
       "$profile": ["homie-level/1/0"],
@@ -86,7 +92,7 @@ power | [homie-power-switch/1/0](cap-switch.md#homie-power-switch10) | yes | yes
 brightness | [homie-level/1/0](cap-level.md#homie-level10) | yes | yes
 action | [homie-action/1/0](cap-action.md#homie-action10) | no | yes
 temperature | [homie-level/1/0](cap-level.md#homie-level10) | no | yes
-color | [homie-color/1/0](cap-color.md#homie-color10) | no | yes
+color | n.a. | no | yes
 startup | n.a. | no | yes
 
 Additional nodes MAY be added to the device.
@@ -140,9 +146,21 @@ The temperature node (optional) MUST conform to the following additional require
 
 ### color (optional)
 
-The color node (optional) MUST conform to the following additional requirements:
+The color node (optional) represents the color of the light.
 
-- Upon updating the `value` property, the `brightness` property MUST be updated accordingly if the value is set as an `rgb` or `hsv` value (since they include brightness information).
+#### Property: value
+
+The `value` property (required) is the property of type `color` that holds the color value and allows to update it.
+
+attributes | value | remark
+-|-|-
+property-id | "`value`" |
+settable | `true` |
+retained | `true` |
+datatype | "`color`" |
+format | | the standard `format` for colors. It MUST include `rgb`, other color formats MAY be specified in addition.
+
+Upon updating the value, the `brightness` property MUST be updated accordingly if the value is set as an `rgb` or `hsv` value (since they include brightness information).
 
 ### Startup (optional)
 
