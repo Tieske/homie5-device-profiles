@@ -17,7 +17,7 @@ However, not all interactions can be modeled that way. For example if we want to
 
 ### Devices vs Nodes
 
-The actions typically apply to nodes. Hence the capability-profiles list the actions available for a node. However the action-node is usually implemented on a Device level. This allows the action to have a wider scope and be used for multiple nodes. For example a `level` capability has 2 actions; `step-up` and `step-down`. And a `power-switch` has a `toggle` action. So a `homie-light-dimmable` device gets all three actions; `step-up`, `step-down`, and `toggle`. The `step-up` and `step-down` actions act on the `brightness` node, while the `toggle` action acts on the `power` node.
+The actions typically apply to nodes. Hence the capability-profiles list the actions available for a node. However the action-node is usually implemented on a Device level. This allows the action to have a wider scope and be used for multiple nodes. For example a `level` capability has 2 actions; `step-up` and `step-down`. And a `power-switch` has a `toggle` action. So a `homie-light` device gets all three actions; `step-up`, `step-down`, and `toggle`. The `step-up` and `step-down` actions act on the `brightness` node, while the `toggle` action acts on the `power` node.
 
 Devices can define additional actions not bound to a specific node. Additionally a device MAY rename actions in case of naming collisions.
 
@@ -26,7 +26,7 @@ node/capability it affects -- a controller is expected to implement a specific d
 profile, not the generic `action` capability in isolation. So a device profile that
 merges actions from multiple capabilities, or renames one to avoid a collision, MUST
 document the resulting mapping in its own spec text (see
-[`homie-light-dimmable`'s action table](dev-light-dimmable.md#action-optional) for an
+[`homie-light`'s action table](dev-light.md#action-optional) for an
 example of this).
 
 ### Examples
