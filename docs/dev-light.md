@@ -82,13 +82,13 @@ homie/5/main-light/$profile/homie-light/1 → "0"
 
 ## Device logic
 
-Power and brightness are independent. The brightness value cannot be `0`, as the light would be off. The brightness value must be between 1 and 100. To turn the device off, the power node must be set to `false`.
+Power and brightness are independent. The brightness value cannot be `0`. The brightness value must be between 1 and 100. To turn the device off, the power node must be set to `false`.
 
-The `brightness`, `color`, `temperature`, and `mode` nodes are fully independent of each other -- setting one MUST NOT change the value of another. In particular, `color`'s own capability already normalizes away any brightness information (see [`homie-color/1/0`](cap-color.md#brightness-exclusion)), so it never updates, and is never updated by, `brightness`.
+The `brightness`, `color`, `temperature`, and `mode` nodes are fully independent of each other -- setting one MUST NOT change the value of another.
 
-`brightness` becomes required whenever `color` and/or `temperature` is present: without it, a `color`- or `temperature`-capable light would have no way to control overall brightness independent of hue or warmth (`color`'s `value` is always normalized to maximum brightness; `temperature`'s `homie-level` capability doesn't carry brightness information either).
+`brightness` is required whenever `color` and/or `temperature` is present.
 
-`mode` indicates which of `color`/`temperature` is currently driving the light's output. It becomes required only when both `color` and `temperature` are present -- the one case where omitting it would leave real, unresolvable ambiguity about what the light is currently displaying. See [mode](#mode-optional) below.
+`mode` indicates which of `color`/`temperature` is currently driving the light's output. It is required if both `color` and `temperature` are present. See [mode](#mode-optional) below.
 
 ## Nodes
 
@@ -114,7 +114,7 @@ The power node MUST conform to the following additional requirements:
 
 ### brightness (optional)
 
-The brightness node MUST be present if either the [`color`](#color-optional) or [`temperature`](#temperature-optional) node is present (see [Device logic](#device-logic) above for why).
+The brightness node MUST be present if either the [`color`](#color-optional) or [`temperature`](#temperature-optional) node is present.
 
 If present, the brightness node MUST conform to the following additional requirements:
 
@@ -146,11 +146,11 @@ The temperature node MUST conform to the following additional requirements:
 
 ### mode (optional)
 
-The mode node indicates which of [`color`](#color-optional)/[`temperature`](#temperature-optional) is currently driving the light's visible output. It is set explicitly and independently by a controller -- it is never auto-derived from a `color` or `temperature` write (see [Device logic](#device-logic)).
+The mode node indicates which of [`color`](#color-optional)/[`temperature`](#temperature-optional) is currently driving the light's visible output. It MUST be set explicitly by a controller; it MUST NOT be auto-derived from a `color` or `temperature` write.
 
-**Required if both [`color`](#color-optional) and [`temperature`](#temperature-optional) are present** (the only case where its absence would leave genuine ambiguity about what the light currently displays). Otherwise optional.
+**Required if both [`color`](#color-optional) and [`temperature`](#temperature-optional) are present.** Otherwise optional.
 
-**Note**: including `mode` only makes sense once it would have 2 or more real entries in its format -- e.g. a device with only `temperature` and no other distinguishable mode gains nothing from a 1-entry enum, so it SHOULD omit the `mode` node entirely in that case.
+**Note**: `mode` SHOULD be omitted unless its format would have 2 or more entries.
 
 #### Property: value
 
@@ -166,7 +166,7 @@ The behavior of any value beyond the `color`/`white` baseline, and its interacti
 
 ### action (optional)
 
-Once the `action` node is included, it MUST implement an action for every node below that is present on the device -- their target nodes are themselves independently optional, so only the actions for nodes actually present on this device are required:
+Once the `action` node is included, it MUST implement the action(s) for every node below that is present on the device:
 
 node | action | description
 -|-|-
@@ -176,7 +176,7 @@ brightness (if present) | step-down | maps to the `brightness` node, implementin
 temperature (if present) | temperature-step-up | maps to the `temperature` node, implementing the `step-up` action of the `homie-level` capability. Renamed to avoid colliding with `brightness`'s own `step-up`.
 temperature (if present) | temperature-step-down | maps to the `temperature` node, implementing the `step-down` action of the `homie-level` capability. Renamed to avoid colliding with `brightness`'s own `step-down`.
 
-There is no action for `color` or `mode`: both are plain, directly-settable state (no "relative" stepping need), consistent with [`cap-action.md`](cap-action.md)'s own preference for state-based control wherever possible.
+There is no action for `color` or `mode`.
 
 ### startup (optional)
 
