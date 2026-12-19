@@ -121,15 +121,15 @@ So for a `homie-sensor-temperature` capability, version `1.3`, documented as
   }
 ```
 
-And for a `homie-light-dimmable` device, version `1.0`, documented as
-`homie-light-dimmable/1/0`, the device itself would be advertized as:
+And for a `homie-light` device, version `1.0`, documented as
+`homie-light/1/0`, the device itself would be advertized as:
 
-    homie/5/[device]/$profile/homie-light-dimmable/1 → "0"
+    homie/5/[device]/$profile/homie-light/1 → "0"
 
 ```json
   {
     ...,
-    "$profile": ["homie-light-dimmable/1/0"],
+    "$profile": ["homie-light/1/0"],
     ...
   }
 ```
@@ -144,8 +144,8 @@ Topic subscription | result
 `homie/5/*/*/$profile/homie-sensor-temperature/*` | Will return all `homie-sensor-temperature` capabilities
 `homie/5/mydevice/*/$profile/homie-sensor-temperature/*` | Will return all `homie-sensor-temperature` capabilities of device `mydevice`
 `homie/5/*/*/$profile/homie-sensor-temperature/2` | Will return all `homie-sensor-temperature` capabilities compatible with version `2`
-`homie/5/*/$profile/homie-light-dimmable/*` | Will return all `homie-light-dimmable` devices
-`homie/5/*/$profile/homie-light-dimmable/1` | Will return all `homie-light-dimmable` devices compatible with version `1`
+`homie/5/*/$profile/homie-light/*` | Will return all `homie-light` devices
+`homie/5/*/$profile/homie-light/1` | Will return all `homie-light` devices compatible with version `1`
 
 By parsing the returned topics and values, all relevant data can be extracted:
 

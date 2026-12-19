@@ -5,7 +5,7 @@ nav:
   - index.md
   - dev-sensor.md
   - dev-power-switch.md
-  - dev-light-dimmable.md
+  - dev-light.md
   - dev-shutter.md
   - cap-action.md
   - cap-inputs.md
@@ -13,5 +13,6 @@ nav:
   - cap-sensors-binary.md
   - cap-switch.md
   - cap-level.md
+  - cap-color.md
   - contributing.md
   - LICENSE.md
