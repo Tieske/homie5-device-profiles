@@ -84,3 +84,46 @@ This capability's `value` property MUST only ever encode hue/saturation, never b
 A device MAY support publishing `value` in more than one format (per the `format` attribute above); whichever format(s) it uses, the published value MUST reflect the same, already-normalized hue/saturation. A controller reading `value` in any supported format can therefore rely on it never encoding anything other than hue/saturation.
 
 **Note**: this capability has no brightness property of its own, and no interaction with one. A device profile that wants to pair color control with a brightness control adds a separate brightness node of its own -- see [`dev-light`](dev-light.md#color-optional) for an example.
+
+## Emulating temperature with color
+
+A device that implements the `color` node but not the `temperature` node MAY still support a white-temperature setpoint, by converting a Kelvin value into an equivalent RGB color before it reaches the `color` node's `value` property -- whether that conversion is done by the device itself, or by a controller/app before it sends the `set` command. This section defines that conversion so the result stays consistent across implementations.
+
+This uses Tanner Helland's blackbody-radiation approximation. It is not colorimetrically exact, but it is the de-facto standard for this purpose across lighting software (e.g. Home Assistant, f.lux), which matters more here than precision.
+
+**Supported range**: 2000 K - 6500 K (warm white to daylight). Values outside this range MAY be clamped to the nearest bound before conversion.
+
+**Conversion**: given a Kelvin value `K`, let `t = K / 100`. Compute each channel as a fraction in `[0, 1]`, then scale to the color node's value range (e.g. `0-255`):
+
+```
+red:
+  if t <= 66:
+    r = 1
+  else:
+    r = 1.29293618607 * (t - 60) ^ -0.1332047592
+  r = max(0, min(1, r))
+
+green:
+  if t <= 66:
+    g = 0.39008157876 * ln(t) - 0.63184144378
+  else:
+    g = 1.12989086089 * (t - 60) ^ -0.0755148492
+  g = max(0, min(1, g))
+
+blue:
+  if t >= 66:
+    b = 1
+  else if t <= 19:
+    b = 0
+  else:
+    b = 0.54320678911 * ln(t - 10) - 1.19625408914
+  b = max(0, min(1, b))
+```
+
+Multiply `r`, `g`, `b` by the color node's maximum channel value (e.g. `255`) and round to the nearest integer to get the final color value.
+
+A device (or controller) performing this emulation:
+
+- MUST still express the setpoint through the `color` node's `value`, not `temperature`.
+- MUST NOT advertise a `temperature` node if the device has no dedicated white-temperature hardware; emulation is an internal mapping, not a substitute for the capability itself.
+- SHOULD apply the resulting color at the same brightness as before the change, consistent with [Brightness exclusion](#brightness-exclusion) above.

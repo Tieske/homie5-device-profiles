@@ -133,6 +133,8 @@ If present, the color node MUST conform to the following additional requirements
 - The [`mode`](#mode-optional) node's `value` format MUST include `color`.
 - Setting `color`'s `value` property MUST NOT affect `brightness`, `temperature`, or `mode`. They are independent -- see [Device logic](#device-logic).
 
+A device with `color` but no `temperature` node MAY still support a white-temperature setpoint by converting it to RGB; see [Emulating temperature with color](cap-color.md#emulating-temperature-with-color).
+
 ### temperature (optional)
 
 The temperature node MUST conform to the following additional requirements:
