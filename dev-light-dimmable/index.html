@@ -73,10 +73,14 @@
     <li class="toctree-l3"><a class="reference internal" href="#temperature-optional">temperature (optional)</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#color-optional">color (optional)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#property-value">Property: value</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#startup-optional">Startup (optional)</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#property-value">Property: value</a>
+    <li class="toctree-l4"><a class="reference internal" href="#property-value_1">Property: value</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#property-delay">Property: delay</a>
     </li>
@@ -93,10 +97,6 @@
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../cap-action/">Capability: Action</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
                 </li>
               </ul>
               <ul>
@@ -174,8 +174,14 @@
       ...
     },
     &quot;color&quot;: {
-      &quot;$profile&quot;: [&quot;homie-color/1/0&quot;],
-      ...
+      &quot;properties&quot;: {
+        &quot;value&quot;: {
+          &quot;settable&quot;: true,
+          &quot;retained&quot;: true,
+          &quot;datatype&quot;: &quot;color&quot;,
+          &quot;format&quot;: &quot;rgb&quot;
+        }
+      }
     },
     &quot;temperature&quot;: {
       &quot;$profile&quot;: [&quot;homie-level/1/0&quot;],
@@ -250,7 +256,7 @@
 </tr>
 <tr>
 <td>color</td>
-<td><a href="../cap-color/#homie-color10">homie-color/1/0</a></td>
+<td>n.a.</td>
 <td>no</td>
 <td>yes</td>
 </tr>
@@ -333,10 +339,46 @@ same <code>homie-level</code> capability), renamed to avoid colliding with <code
 <li>Changing the temperature value MUST change the <code>value</code> property of the <code>color</code> node. The <code>value</code> property of the <code>color</code> node MUST be set to the color matching the temperature and the current brightness.</li>
 </ul>
 <h3 id="color-optional">color (optional)</h3>
-<p>The color node (optional) MUST conform to the following additional requirements:</p>
-<ul>
-<li>Upon updating the <code>value</code> property, the <code>brightness</code> property MUST be updated accordingly if the value is set as an <code>rgb</code> or <code>hsv</code> value (since they include brightness information).</li>
-</ul>
+<p>The color node (optional) represents the color of the light.</p>
+<h4 id="property-value">Property: value</h4>
+<p>The <code>value</code> property (required) is the property of type <code>color</code> that holds the color value and allows to update it.</p>
+<table>
+<thead>
+<tr>
+<th>attributes</th>
+<th>value</th>
+<th>remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>property-id</td>
+<td>"<code>value</code>"</td>
+<td></td>
+</tr>
+<tr>
+<td>settable</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td>retained</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td>datatype</td>
+<td>"<code>color</code>"</td>
+<td></td>
+</tr>
+<tr>
+<td>format</td>
+<td></td>
+<td>the standard <code>format</code> for colors. It MUST include <code>rgb</code>, other color formats MAY be specified in addition.</td>
+</tr>
+</tbody>
+</table>
+<p>Upon updating the value, the <code>brightness</code> property MUST be updated accordingly if the value is set as an <code>rgb</code> or <code>hsv</code> value (since they include brightness information).</p>
 <h3 id="startup-optional">Startup (optional)</h3>
 <p>Dimmable lights might need a minimum brightness level to start. Once started they can be dimmed to a lower brightness, but an initial higher level is required to turn the light on.</p>
 <p>The startup node (optional) has 2 properties (required)</p>
@@ -368,7 +410,7 @@ same <code>homie-level</code> capability), renamed to avoid colliding with <code
 <li><strong>THEN</strong> the brightness level should be set to the startup <code>value</code> property (without changing the <code>$target</code> value in the <a href="#brightness-required">brightness</a> node)</li>
 <li><strong>AFTER</strong> <code>delay</code> number of seconds the device should set the brightness to the <code>$target</code> value as set in the <a href="#brightness-required">brightness</a> node</li>
 </ul>
-<h4 id="property-value">Property: value</h4>
+<h4 id="property-value_1">Property: value</h4>
 <p>The <code>value</code> property (required) is the property of type <code>float</code> that holds the start-level brightness value and allows to update it</p>
 <table>
 <thead>
