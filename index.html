@@ -78,7 +78,7 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="dev-light-dimmable/">Device: Dimmable Light</a>
+                <li class="toctree-l1"><a class="reference internal" href="dev-light/">Device: Light</a>
                 </li>
               </ul>
               <ul>
@@ -107,6 +107,10 @@
               </ul>
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="cap-level/">Capability: Level-actor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cap-color/">Capability: Color</a>
                 </li>
               </ul>
               <ul>
@@ -241,13 +245,13 @@ node-object, or at the top level for the device itself;</p>
     ...
   }
 </code></pre>
-<p>And for a <code>homie-light-dimmable</code> device, version <code>1.0</code>, documented as
-<code>homie-light-dimmable/1/0</code>, the device itself would be advertized as:</p>
-<pre><code>homie/5/[device]/$profile/homie-light-dimmable/1 → "0"
+<p>And for a <code>homie-light</code> device, version <code>1.0</code>, documented as
+<code>homie-light/1/0</code>, the device itself would be advertized as:</p>
+<pre><code>homie/5/[device]/$profile/homie-light/1 → "0"
 </code></pre>
 <pre><code class="language-json">  {
     ...,
-    &quot;$profile&quot;: [&quot;homie-light-dimmable/1/0&quot;],
+    &quot;$profile&quot;: [&quot;homie-light/1/0&quot;],
     ...
   }
 </code></pre>
@@ -275,12 +279,12 @@ published MQTT topic to query for them. For example:</p>
 <td>Will return all <code>homie-sensor-temperature</code> capabilities compatible with version <code>2</code></td>
 </tr>
 <tr>
-<td><code>homie/5/*/$profile/homie-light-dimmable/*</code></td>
-<td>Will return all <code>homie-light-dimmable</code> devices</td>
+<td><code>homie/5/*/$profile/homie-light/*</code></td>
+<td>Will return all <code>homie-light</code> devices</td>
 </tr>
 <tr>
-<td><code>homie/5/*/$profile/homie-light-dimmable/1</code></td>
-<td>Will return all <code>homie-light-dimmable</code> devices compatible with version <code>1</code></td>
+<td><code>homie/5/*/$profile/homie-light/1</code></td>
+<td>Will return all <code>homie-light</code> devices compatible with version <code>1</code></td>
 </tr>
 </tbody>
 </table>
@@ -373,5 +377,5 @@ version too, rather than silently carrying on referring to the old capability ve
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-19 16:11:18.590609+00:00
+Build Date UTC : 2026-12-19 20:43:29.306040+00:00
 -->

@@ -52,7 +52,7 @@
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../dev-light-dimmable/">Device: Dimmable Light</a>
+                <li class="toctree-l1"><a class="reference internal" href="../dev-light/">Device: Light</a>
                 </li>
               </ul>
               <ul>
@@ -110,6 +110,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
                 </li>
               </ul>
@@ -152,14 +156,14 @@
 <p>However, not all interactions can be modeled that way. For example if we want to 'step-up' or 'step-down' the dimmer value. In either case the new state value will be relative to the previous state. For cases like this the <code>action</code> capability can be used.</p>
 <p><strong>Caution</strong>: the preferred way with Homie devices is to use state-based controls. Only use actions if there is no way to do it state-based. For example don't use actions <code>on</code>, <code>off</code>, and <code>toggle</code>, but model <code>on</code>/<code>off</code> as state, and only <code>toggle</code> as an action.</p>
 <h3 id="devices-vs-nodes">Devices vs Nodes</h3>
-<p>The actions typically apply to nodes. Hence the capability-profiles list the actions available for a node. However the action-node is usually implemented on a Device level. This allows the action to have a wider scope and be used for multiple nodes. For example a <code>level</code> capability has 2 actions; <code>step-up</code> and <code>step-down</code>. And a <code>power-switch</code> has a <code>toggle</code> action. So a <code>homie-light-dimmable</code> device gets all three actions; <code>step-up</code>, <code>step-down</code>, and <code>toggle</code>. The <code>step-up</code> and <code>step-down</code> actions act on the <code>brightness</code> node, while the <code>toggle</code> action acts on the <code>power</code> node.</p>
+<p>The actions typically apply to nodes. Hence the capability-profiles list the actions available for a node. However the action-node is usually implemented on a Device level. This allows the action to have a wider scope and be used for multiple nodes. For example a <code>level</code> capability has 2 actions; <code>step-up</code> and <code>step-down</code>. And a <code>power-switch</code> has a <code>toggle</code> action. So a <code>homie-light</code> device gets all three actions; <code>step-up</code>, <code>step-down</code>, and <code>toggle</code>. The <code>step-up</code> and <code>step-down</code> actions act on the <code>brightness</code> node, while the <code>toggle</code> action acts on the <code>power</code> node.</p>
 <p>Devices can define additional actions not bound to a specific node. Additionally a device MAY rename actions in case of naming collisions.</p>
 <p>There is no runtime-discoverable mechanism mapping an <code>action</code> enum value back to the
 node/capability it affects -- a controller is expected to implement a specific device
 profile, not the generic <code>action</code> capability in isolation. So a device profile that
 merges actions from multiple capabilities, or renames one to avoid a collision, MUST
 document the resulting mapping in its own spec text (see
-<a href="../dev-light-dimmable/#action-optional"><code>homie-light-dimmable</code>'s action table</a> for an
+<a href="../dev-light/#action-optional"><code>homie-light</code>'s action table</a> for an
 example of this).</p>
 <h3 id="examples">Examples</h3>
 <p>A Homie device with 1 node as an action.</p>

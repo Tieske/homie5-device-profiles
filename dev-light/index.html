@@ -5,15 +5,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Device: Dimmable Light - Homie5 Profiles</title>
+    <title>Device: Light - Homie5 Profiles</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Device: Dimmable Light";
-        var mkdocs_page_input_path = "dev-light-dimmable.md";
+        var mkdocs_page_name = "Device: Light";
+        var mkdocs_page_input_path = "dev-light.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -52,9 +52,9 @@
                 </li>
               </ul>
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Device: Dimmable Light</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Device: Light</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#dimmable-light-introduction">Dimmable Light introduction</a>
+    <li class="toctree-l2"><a class="reference internal" href="#light-introduction">Light introduction</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#profile-name">Profile name</a>
     </li>
@@ -66,19 +66,25 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#power-required">power (required)</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#brightness-required">brightness (required)</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#action-optional">action (optional)</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#temperature-optional">temperature (optional)</a>
+    <li class="toctree-l3"><a class="reference internal" href="#brightness-optional">brightness (optional)</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#color-optional">color (optional)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#temperature-optional">temperature (optional)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#emulating-temperature-with-color">Emulating temperature with color</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#mode-optional">mode (optional)</a>
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#property-value">Property: value</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#startup-optional">Startup (optional)</a>
+    <li class="toctree-l3"><a class="reference internal" href="#action-optional">action (optional)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#startup-optional">startup (optional)</a>
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#property-value_1">Property: value</a>
     </li>
@@ -120,6 +126,10 @@
                 </li>
               </ul>
               <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
                 </li>
               </ul>
@@ -141,7 +151,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Device: Dimmable Light</li>
+      <li class="breadcrumb-item active">Device: Light</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -150,19 +160,19 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="device-dimmable-light">Device: Dimmable Light</h1>
-<p>This device description describes a dimmable light.</p>
-<h2 id="dimmable-light-introduction">Dimmable Light introduction</h2>
-<p>A dimmable-light resembles a light with dimming capabilities and an optional color and temperature (for warm/cold white light).</p>
+                <h1 id="device-light">Device: Light</h1>
+<p>This device description describes a light.</p>
+<h2 id="light-introduction">Light introduction</h2>
+<p>A light resembles a device that can be switched on/off, and optionally dimmed, tinted (color temperature), and/or colored.</p>
 <h2 id="profile-name">Profile name</h2>
-<p>The profile for this device is <code>homie-light-dimmable/1/0</code>. It is located in the device description JSON document in the device level <code>$profile</code> attribute, and the <code>$profile</code> topic.</p>
+<p>The profile for this device is <code>homie-light/1/0</code>. It is located in the device description JSON document in the device level <code>$profile</code> attribute, and the <code>$profile</code> topic.</p>
 <h2 id="examples">Examples</h2>
 <p>Description:</p>
 <pre><code class="language-json">{
   &quot;homie&quot;: &quot;5.0&quot;,
   &quot;name&quot;: &quot;main-light&quot;,
   &quot;version&quot;: 3,
-  &quot;$profile&quot;: [&quot;homie-light-dimmable/1/0&quot;],
+  &quot;$profile&quot;: [&quot;homie-light/1/0&quot;],
   &quot;nodes&quot;: {
 
     &quot;power&quot;: {
@@ -174,18 +184,22 @@
       ...
     },
     &quot;color&quot;: {
-      &quot;properties&quot;: {
-        &quot;value&quot;: {
-          &quot;settable&quot;: true,
-          &quot;retained&quot;: true,
-          &quot;datatype&quot;: &quot;color&quot;,
-          &quot;format&quot;: &quot;rgb&quot;
-        }
-      }
+      &quot;$profile&quot;: [&quot;homie-color/1/0&quot;],
+      ...
     },
     &quot;temperature&quot;: {
       &quot;$profile&quot;: [&quot;homie-level/1/0&quot;],
       ...
+    },
+    &quot;mode&quot;: {
+      &quot;properties&quot;: {
+        &quot;value&quot;: {
+          &quot;settable&quot;: true,
+          &quot;retained&quot;: true,
+          &quot;datatype&quot;: &quot;enum&quot;,
+          &quot;format&quot;: &quot;color,white&quot;
+        }
+      }
     },
     &quot;action&quot;: {
       &quot;$profile&quot;: [&quot;homie-action/1/0&quot;],
@@ -213,11 +227,13 @@
 }
 </code></pre>
 <p>Topics:</p>
-<pre><code>homie/5/main-light/$profile/homie-light-dimmable/1 → &quot;0&quot;
+<pre><code>homie/5/main-light/$profile/homie-light/1 → &quot;0&quot;
 </code></pre>
 <h2 id="device-logic">Device logic</h2>
-<p>Power and Brightness are independent. The brightness value cannot be 0, as the light would be off. The brightness value must be between 1 and 100. To turn the device off, the power node must be set to <code>false</code>.</p>
-<p>Some properties have related or overlapping values. The temperature value overlaps with the color value. And if the color is encoded as <code>hsv</code> or <code>rgb</code>, the brightness value is also included in the color value.</p>
+<p>Power and brightness are independent. The brightness value cannot be <code>0</code>. The brightness value must be between 1 and 100. To turn the device off, the power node must be set to <code>false</code>.</p>
+<p>The <code>brightness</code>, <code>color</code>, <code>temperature</code>, and <code>mode</code> nodes are fully independent of each other -- setting one MUST NOT change the value of another.</p>
+<p><code>brightness</code> is required whenever <code>color</code> and/or <code>temperature</code> is present.</p>
+<p><code>mode</code> indicates which of <code>color</code>/<code>temperature</code> is currently driving the light's output. It is required if both <code>color</code> and <code>temperature</code> are present. See <a href="#mode-optional">mode</a> below.</p>
 <h2 id="nodes">Nodes</h2>
 <p>This device-profile implements the following nodes and capability-profiles:</p>
 <table>
@@ -239,12 +255,12 @@
 <tr>
 <td>brightness</td>
 <td><a href="../cap-level/#homie-level10">homie-level/1/0</a></td>
-<td>yes</td>
+<td>conditional</td>
 <td>yes</td>
 </tr>
 <tr>
-<td>action</td>
-<td><a href="../cap-action/#homie-action10">homie-action/1/0</a></td>
+<td>color</td>
+<td><a href="../cap-color/#homie-color10">homie-color/1/0</a></td>
 <td>no</td>
 <td>yes</td>
 </tr>
@@ -255,8 +271,14 @@
 <td>yes</td>
 </tr>
 <tr>
-<td>color</td>
+<td>mode</td>
 <td>n.a.</td>
+<td>conditional</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>action</td>
+<td><a href="../cap-action/#homie-action10">homie-action/1/0</a></td>
 <td>no</td>
 <td>yes</td>
 </tr>
@@ -270,78 +292,67 @@
 </table>
 <p>Additional nodes MAY be added to the device.</p>
 <h3 id="power-required">power (required)</h3>
-<p>The brightness node MUST conform to the following additional requirements:</p>
+<p>The power node MUST conform to the following additional requirements:</p>
 <ul>
-<li>A change in state of the <code>power</code> node MUST NOT affect the <code>brightness</code> value. They are independent.</li>
+<li>A change in state of the <code>power</code> node MUST NOT affect the <code>brightness</code>, <code>color</code>, <code>temperature</code>, or <code>mode</code> values. They are independent.</li>
 </ul>
-<h3 id="brightness-required">brightness (required)</h3>
-<p>The brightness node MUST conform to the following additional requirements:</p>
+<h3 id="brightness-optional">brightness (optional)</h3>
+<p>The brightness node MUST be present if either the <a href="#color-optional"><code>color</code></a> or <a href="#temperature-optional"><code>temperature</code></a> node is present.</p>
+<p>If present, the brightness node MUST conform to the following additional requirements:</p>
 <ul>
 <li>The <code>unit</code> attribute of the <code>value</code> property MUST be set to <code>%</code> (percent).</li>
 <li>The <code>format</code> attribute of the <code>value</code> property MUST be set to a minimum of <code>1</code> and a maximum of <code>100</code>.</li>
 <li><code>1</code> represents the lowest possible brightness at which the light is still visibly on.</li>
-<li>A change in <code>brightness</code> value MUST NOT affect the <code>power</code> state. They are independent.</li>
-<li>Changing the brightness value MUST change the <code>value</code> property of the <code>color</code> node if it is represented as <code>hsv</code> or <code>rgb</code> (since they include brightness information).</li>
-</ul>
-<h3 id="action-optional">action (optional)</h3>
-<p>Once the <code>action</code> node is included, it MUST implement the following actions -- their
-target nodes (<code>power</code>, <code>brightness</code>) are themselves always present on this device
-profile, so these are not independently optional once the <code>action</code> node itself is
-chosen:</p>
-<table>
-<thead>
-<tr>
-<th>action</th>
-<th>description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>toggle</td>
-<td>maps to the <code>power</code> node, implementing the <code>toggle</code> action of the <code>homie-power-switch</code> capability.</td>
-</tr>
-<tr>
-<td>step-up</td>
-<td>maps to the <code>brightness</code> node, implementing the <code>step-up</code> action of the <code>homie-level</code> capability.</td>
-</tr>
-<tr>
-<td>step-down</td>
-<td>maps to the <code>brightness</code> node, implementing the <code>step-down</code> action of the <code>homie-level</code> capability.</td>
-</tr>
-</tbody>
-</table>
-<p>If the optional <a href="#temperature-optional"><code>temperature</code></a> node is also present, the
-<code>action</code> node MUST additionally implement its <code>step-up</code>/<code>step-down</code> actions (from the
-same <code>homie-level</code> capability), renamed to avoid colliding with <code>brightness</code>'s own
-<code>step-up</code>/<code>step-down</code>:</p>
-<table>
-<thead>
-<tr>
-<th>action</th>
-<th>description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>temperature-step-up</td>
-<td>maps to the <code>temperature</code> node, implementing the <code>step-up</code> action of the <code>homie-level</code> capability.</td>
-</tr>
-<tr>
-<td>temperature-step-down</td>
-<td>maps to the <code>temperature</code> node, implementing the <code>step-down</code> action of the <code>homie-level</code> capability.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="temperature-optional">temperature (optional)</h3>
-<p>The temperature node (optional) MUST conform to the following additional requirements:</p>
-<ul>
-<li>The <code>unit</code> attribute of the <code>value</code> property MUST be set to <code>K</code> (Kelvin).</li>
-<li>Changing the temperature value MUST change the <code>value</code> property of the <code>color</code> node. The <code>value</code> property of the <code>color</code> node MUST be set to the color matching the temperature and the current brightness.</li>
+<li>A change in <code>brightness</code> value MUST NOT affect the <code>power</code>, <code>color</code>, <code>temperature</code>, or <code>mode</code> state. They are independent.</li>
 </ul>
 <h3 id="color-optional">color (optional)</h3>
-<p>The color node (optional) represents the color of the light.</p>
+<p>The color node MUST conform to the <a href="../cap-color/#homie-color10"><code>homie-color/1/0</code></a> capability, unmodified.</p>
+<p>If present, the color node MUST conform to the following additional requirements:</p>
+<ul>
+<li>The <a href="#brightness-optional"><code>brightness</code></a> node MUST also be present.</li>
+<li>The <a href="#mode-optional"><code>mode</code></a> node's <code>value</code> format MUST include <code>color</code>.</li>
+<li>Setting <code>color</code>'s <code>value</code> property MUST NOT affect <code>brightness</code>, <code>temperature</code>, or <code>mode</code>. They are independent -- see <a href="#device-logic">Device logic</a>.</li>
+</ul>
+<h3 id="temperature-optional">temperature (optional)</h3>
+<p>The temperature node MUST conform to the following additional requirements:</p>
+<ul>
+<li>The <code>unit</code> attribute of the <code>value</code> property MUST be set to <code>K</code> (Kelvin).</li>
+<li>The <a href="#brightness-optional"><code>brightness</code></a> node MUST also be present.</li>
+<li>The <a href="#mode-optional"><code>mode</code></a> node's <code>value</code> format MUST include <code>white</code>.</li>
+<li>Setting <code>temperature</code>'s <code>value</code> property MUST NOT affect <code>brightness</code>, <code>color</code>, or <code>mode</code>. They are independent -- see <a href="#device-logic">Device logic</a>.</li>
+</ul>
+<h4 id="emulating-temperature-with-color">Emulating temperature with color</h4>
+<p>A device with <code>color</code> but no <code>temperature</code> node MAY support a white-temperature setpoint by converting a Kelvin value to an equivalent RGB color before it reaches the <code>color</code> node's <code>value</code> property -- whether that conversion is done by the device itself, or by a controller/app before it sends the <code>set</code> command.</p>
+<p><strong>Conversion</strong>: based on Tanner Helland's blackbody-radiation approximation, commonly used in lighting software (e.g. Home Assistant, f.lux). Supported range: 2000 K - 6500 K; values outside this range MAY be clamped to the nearest bound before conversion. Given a Kelvin value <code>K</code>, compute each channel directly in Homie's <code>rgb</code> range of <code>0-255</code>:</p>
+<pre><code>red:
+  if K &lt;= 6600:
+    r = 255
+  else:
+    r = 329.698727446 * ((K - 6000) / 100) ^ -0.1332047592
+  r = max(0, min(255, r))
+
+green:
+  if K &lt;= 6600:
+    g = 99.4708025861 * ln(K / 100) - 161.1195681661
+  else:
+    g = 288.1221695283 * ((K - 6000) / 100) ^ -0.0755148492
+  g = max(0, min(255, g))
+
+blue:
+  if K &gt;= 6600:
+    b = 255
+  else if K &lt;= 1900:
+    b = 0
+  else:
+    b = 138.5177312231 * ln((K - 1000) / 100) - 305.0447927307
+  b = max(0, min(255, b))
+</code></pre>
+<p><code>r</code>, <code>g</code>, <code>b</code> (clamped to <code>0-255</code>) are the final <code>rgb</code> value.</p>
+<h3 id="mode-optional">mode (optional)</h3>
+<p>The mode node indicates which of <a href="#color-optional"><code>color</code></a>/<a href="#temperature-optional"><code>temperature</code></a> is currently driving the light's visible output. It MUST be set explicitly by a controller; it MUST NOT be auto-derived from a <code>color</code> or <code>temperature</code> write.</p>
+<p><strong>Required if both <a href="#color-optional"><code>color</code></a> and <a href="#temperature-optional"><code>temperature</code></a> are present.</strong> Otherwise optional.</p>
+<p><strong>Note</strong>: <code>mode</code> SHOULD be omitted unless its format would have 2 or more entries.</p>
 <h4 id="property-value">Property: value</h4>
-<p>The <code>value</code> property (required) is the property of type <code>color</code> that holds the color value and allows to update it.</p>
 <table>
 <thead>
 <tr>
@@ -368,19 +379,59 @@ same <code>homie-level</code> capability), renamed to avoid colliding with <code
 </tr>
 <tr>
 <td>datatype</td>
-<td>"<code>color</code>"</td>
+<td>"<code>enum</code>"</td>
 <td></td>
 </tr>
 <tr>
 <td>format</td>
 <td></td>
-<td>the standard <code>format</code> for colors. It MUST include <code>rgb</code>, other color formats MAY be specified in addition.</td>
+<td><code>white</code> MUST be included if <a href="#temperature-optional"><code>temperature</code></a> is present; <code>color</code> MUST be included if <a href="#color-optional"><code>color</code></a> is present. Devices MAY add further, device-specific values (e.g. effects such as an RGB rotation or a flickering-candle look).</td>
 </tr>
 </tbody>
 </table>
-<p>Upon updating the value, the <code>brightness</code> property MUST be updated accordingly if the value is set as an <code>rgb</code> or <code>hsv</code> value (since they include brightness information).</p>
-<h3 id="startup-optional">Startup (optional)</h3>
-<p>Dimmable lights might need a minimum brightness level to start. Once started they can be dimmed to a lower brightness, but an initial higher level is required to turn the light on.</p>
+<p>The behavior of any value beyond the <code>color</code>/<code>white</code> baseline, and its interaction with <code>color</code>/<code>temperature</code>/<code>brightness</code>, is left undefined/device-specific.</p>
+<h3 id="action-optional">action (optional)</h3>
+<p>Once the <code>action</code> node is included, it MUST implement the action(s) for every node below that is present on the device:</p>
+<table>
+<thead>
+<tr>
+<th>node</th>
+<th>action</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>power (always present)</td>
+<td>toggle</td>
+<td>maps to the <code>power</code> node, implementing the <code>toggle</code> action of the <code>homie-power-switch</code> capability.</td>
+</tr>
+<tr>
+<td>brightness (if present)</td>
+<td>step-up</td>
+<td>maps to the <code>brightness</code> node, implementing the <code>step-up</code> action of the <code>homie-level</code> capability.</td>
+</tr>
+<tr>
+<td>brightness (if present)</td>
+<td>step-down</td>
+<td>maps to the <code>brightness</code> node, implementing the <code>step-down</code> action of the <code>homie-level</code> capability.</td>
+</tr>
+<tr>
+<td>temperature (if present)</td>
+<td>temperature-step-up</td>
+<td>maps to the <code>temperature</code> node, implementing the <code>step-up</code> action of the <code>homie-level</code> capability. Renamed to avoid colliding with <code>brightness</code>'s own <code>step-up</code>.</td>
+</tr>
+<tr>
+<td>temperature (if present)</td>
+<td>temperature-step-down</td>
+<td>maps to the <code>temperature</code> node, implementing the <code>step-down</code> action of the <code>homie-level</code> capability. Renamed to avoid colliding with <code>brightness</code>'s own <code>step-down</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>There is no action for <code>color</code> or <code>mode</code>.</p>
+<h3 id="startup-optional">startup (optional)</h3>
+<p>Lights might need a minimum brightness level to start. Once started they can be dimmed to a lower brightness, but an initial higher level is required to turn the light on.</p>
+<p>The startup node requires the <a href="#brightness-optional"><code>brightness</code></a> node to be present.</p>
 <p>The startup node (optional) has 2 properties (required)</p>
 <table>
 <thead>
@@ -399,16 +450,16 @@ same <code>homie-level</code> capability), renamed to avoid colliding with <code
 <tr>
 <td>delay</td>
 <td>yes</td>
-<td>the delay, after which the brightness level can be switched to the brightness level specified by the <a href="#brightness-required">brightness</a> node.</td>
+<td>the delay, after which the brightness level can be switched to the brightness level specified by the <a href="#brightness-optional">brightness</a> node.</td>
 </tr>
 </tbody>
 </table>
 <p>Logic:</p>
 <ul>
 <li><strong>WHEN</strong> the device is switched on using the <a href="#power-required">power</a> node</li>
-<li><strong>AND</strong> the brightness level as set in the <a href="#brightness-required">brightness</a> node is <strong>LESS THAN</strong> the startup <code>value</code> property</li>
-<li><strong>THEN</strong> the brightness level should be set to the startup <code>value</code> property (without changing the <code>$target</code> value in the <a href="#brightness-required">brightness</a> node)</li>
-<li><strong>AFTER</strong> <code>delay</code> number of seconds the device should set the brightness to the <code>$target</code> value as set in the <a href="#brightness-required">brightness</a> node</li>
+<li><strong>AND</strong> the brightness level as set in the <a href="#brightness-optional">brightness</a> node is <strong>LESS THAN</strong> the startup <code>value</code> property</li>
+<li><strong>THEN</strong> the brightness level should be set to the startup <code>value</code> property (without changing the <code>$target</code> value in the <a href="#brightness-optional">brightness</a> node)</li>
+<li><strong>AFTER</strong> <code>delay</code> number of seconds the device should set the brightness to the <code>$target</code> value as set in the <a href="#brightness-optional">brightness</a> node</li>
 </ul>
 <h4 id="property-value_1">Property: value</h4>
 <p>The <code>value</code> property (required) is the property of type <code>float</code> that holds the start-level brightness value and allows to update it</p>
