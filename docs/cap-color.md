@@ -120,7 +120,7 @@ blue:
   b = max(0, min(255, b))
 ```
 
-Round `r`, `g`, `b` to the nearest integer to get the final `rgb` value.
+`r`, `g`, `b` (clamped to `0-255`) are the final `rgb` value -- no rounding needed, `rgb` payloads are floats.
 
 A device (or controller) performing this emulation:
 
