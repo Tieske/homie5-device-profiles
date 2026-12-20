@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Capability: Log - Homie5 Profiles</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Capability: Log";
+        var mkdocs_page_input_path = "cap-log.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Homie5 Profiles
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Introduction to Homie Profiles</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dev-sensor/">Device: Sensor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dev-power-switch/">Device: Power Switch</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dev-light/">Device: Light</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dev-shutter/">Device: Shutter</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-action/">Capability: Action</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-inputs/">Capability: Inputs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-sensors-numeric/">Capability: Sensor - Numeric</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-sensors-binary/">Capability: Sensor - Binary</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-switch/">Capability: Switch</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-level/">Capability: Level-actor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cap-color/">Capability: Color</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Capability: Log</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#log-introduction">Log introduction</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#example">Example</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#homie-log10">homie-log/1/0</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#required-properties">Required properties</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#level">level</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#optional-properties">Optional properties</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../LICENSE/">License</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Homie5 Profiles</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Capability: Log</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="capability-log">Capability: Log</h1>
+<p>This capability description describes a device-level logging configuration node.</p>
+<h2 id="log-introduction">Log introduction</h2>
+<p>The Homie convention defines a <code>$log</code> device attribute (<code>$log/[level]</code>, levels
+<code>debug</code>/<code>info</code>/<code>warn</code>/<code>error</code>/<code>fatal</code>) but specifies no mechanism for
+configuring it. This capability adds a controller-settable severity threshold
+for a device's <code>$log</code> publishing.</p>
+<h3 id="examples">Examples</h3>
+<p>A Homie device with 1 node for logging configuration.</p>
+<h4 id="example">Example</h4>
+<p>Description:</p>
+<pre><code class="language-json">{
+  &quot;homie&quot;: &quot;5.0&quot;,
+  &quot;name&quot;: &quot;ESP sensor node&quot;,
+  &quot;version&quot;: 2,
+  &quot;nodes&quot;: {
+
+    &quot;log&quot;: {
+      &quot;$profile&quot;: [&quot;homie-log/1/0&quot;],
+      &quot;name&quot;: &quot;Logging&quot;,
+      &quot;properties&quot;: {
+        &quot;level&quot;: {
+          &quot;settable&quot;: true,
+          &quot;retained&quot;: true,
+          &quot;datatype&quot;: &quot;enum&quot;,
+          &quot;format&quot;: &quot;debug,info,warn,error,fatal,off,parent&quot;
+        }
+      }
+    }
+
+  }
+}
+</code></pre>
+<p>Topics:</p>
+<pre><code>homie/5/esp-sensor/$state                   → &quot;ready&quot;
+homie/5/esp-sensor/$description             → &quot;{... the above json doc ...}&quot;
+homie/5/esp-sensor/log/$profile/homie-log/1 → &quot;0&quot;
+homie/5/esp-sensor/log/level                → &quot;info&quot;
+</code></pre>
+<h2 id="homie-log10">homie-log/1/0</h2>
+<p>The profile name is: <code>homie-log/1/0</code>.</p>
+<p>This capability MUST only be present on a device that implements the
+convention's <code>$log</code> attribute. The node-id for this capability MUST be <code>log</code>.</p>
+<h3 id="required-properties">Required properties</h3>
+<h4 id="level">level</h4>
+<p>The <code>level</code> property (required) is the property of type <code>enum</code> that sets the
+minimum severity of messages the device publishes on its <code>$log</code> attribute.</p>
+<table>
+<thead>
+<tr>
+<th>attributes</th>
+<th>value</th>
+<th>remark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>property-id</td>
+<td>"<code>level</code>"</td>
+<td></td>
+</tr>
+<tr>
+<td>settable</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td>retained</td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td>type</td>
+<td>"<code>enum</code>"</td>
+<td></td>
+</tr>
+<tr>
+<td>format</td>
+<td>"<code>debug,info,warn,error,fatal,off,parent</code>"</td>
+<td><code>parent</code> MUST NOT be present in the format if the device is a root device (has no <code>root</code> attribute).</td>
+</tr>
+</tbody>
+</table>
+<p>Behaviour:</p>
+<ul>
+<li>A value of <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>, or <code>fatal</code> is a minimum-severity
+  threshold: the device publishes <code>$log</code> messages at that severity and more
+  severe, and suppresses less severe ones.</li>
+<li>A value of <code>off</code> suppresses all <code>$log</code> publishing. <code>off</code> MUST NOT itself
+  appear as a <code>$log/[level]</code> topic value.</li>
+<li>A value of <code>parent</code> MUST NOT be used if the device is a root device. Where
+  used, the device's effective threshold is its immediate parent's resolved
+  <code>level</code> value, resolved recursively if the parent is itself set to
+  <code>parent</code>. A device MUST NOT accept or report <code>parent</code> unless its parent
+  device also implements <code>homie-log/1/0</code>. <code>parent</code> changes only the
+  threshold used for the device's own <code>$log</code> publishing; it does not
+  redirect messages to the parent device's <code>$log</code> topic.</li>
+<li>Root devices SHOULD default to <code>info</code> before any value has been set. Child
+  devices SHOULD default to <code>parent</code>.</li>
+<li>A device that recovers its retained property values from the broker on
+  reconnect recovers this value the same way as any other settable property.
+  A device with persistent storage SHOULD also persist this value locally.</li>
+</ul>
+<h3 id="optional-properties">Optional properties</h3>
+<p>none</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../cap-color/" class="btn btn-neutral float-left" title="Capability: Color"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../contributing/" class="btn btn-neutral float-right" title="Contributing">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../cap-color/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../contributing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
