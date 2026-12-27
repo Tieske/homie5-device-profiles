@@ -108,7 +108,9 @@ Additional nodes MAY be added to the device.
 
 ### power (required)
 
-The power node MUST conform to the following additional requirements:
+The power node MUST conform to the [`homie-power-switch/1/0`](cap-switch.md#homie-power-switch10) capability, unmodified.
+
+It MUST also conform to the following additional requirements:
 
 - A change in state of the `power` node MUST NOT affect the `brightness`, `color`, `temperature`, or `mode` values. They are independent.
 
@@ -116,7 +118,9 @@ The power node MUST conform to the following additional requirements:
 
 The brightness node MUST be present if either the [`color`](#color-optional) or [`temperature`](#temperature-optional) node is present.
 
-If present, the brightness node MUST conform to the following additional requirements:
+If present, the brightness node MUST conform to the [`homie-level/1/0`](cap-level.md#homie-level10) capability, unmodified.
+
+It MUST also conform to the following additional requirements:
 
 - The `unit` attribute of the `value` property MUST be set to `%` (percent).
 - The `format` attribute of the `value` property MUST be set to a minimum of `1` and a maximum of `100`.
@@ -125,9 +129,9 @@ If present, the brightness node MUST conform to the following additional require
 
 ### color (optional)
 
-The color node MUST conform to the [`homie-color/1/0`](cap-color.md#homie-color10) capability, unmodified.
+If present, the color node MUST conform to the [`homie-color/1/0`](cap-color.md#homie-color10) capability, unmodified.
 
-If present, the color node MUST conform to the following additional requirements:
+It MUST also conform to the following additional requirements:
 
 - The [`brightness`](#brightness-optional) node MUST also be present.
 - The [`mode`](#mode-optional) node's `value` format MUST include `color`.
@@ -135,7 +139,9 @@ If present, the color node MUST conform to the following additional requirements
 
 ### temperature (optional)
 
-The temperature node MUST conform to the following additional requirements:
+If present, the temperature node MUST conform to the [`homie-level/1/0`](cap-level.md#homie-level10) capability, unmodified.
+
+It MUST also conform to the following additional requirements:
 
 - The `unit` attribute of the `value` property MUST be set to `K` (Kelvin).
 - The [`brightness`](#brightness-optional) node MUST also be present.
