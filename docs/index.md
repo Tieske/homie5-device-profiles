@@ -28,7 +28,7 @@ When using the Homie Convention to describe a light-bulb for example, there are 
 Now how is a Homie controller to know all of the possible different implementations? Hence we define a profile with a
 unique name and publish it along with the device description.
 
-The official Homie Profiles are documented in this project.
+The device and capability profiles defined by this extension are documented in this project.
 
 ## Goals
 
