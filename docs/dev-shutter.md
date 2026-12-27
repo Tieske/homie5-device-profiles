@@ -49,7 +49,9 @@ Additional nodes MAY be added to the device.
 
 ### covered (required)
 
-The `covered` node MUST conform to the following additional requirements:
+The `covered` node MUST conform to the [`homie-level/1/0`](cap-level.md#homie-level10) capability, unmodified.
+
+It MUST also conform to the following additional requirements:
 
 - The `unit` attribute of the `value` property MUST be set to `%` (percent).
 - The `format` attribute of the `value` property MUST be set to a minimum of `0` and a maximum of `100`.
