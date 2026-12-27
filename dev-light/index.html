@@ -296,13 +296,15 @@
 </table>
 <p>Additional nodes MAY be added to the device.</p>
 <h3 id="power-required">power (required)</h3>
-<p>The power node MUST conform to the following additional requirements:</p>
+<p>The power node MUST conform to the <a href="../cap-switch/#homie-power-switch10"><code>homie-power-switch/1/0</code></a> capability, unmodified.</p>
+<p>It MUST also conform to the following additional requirements:</p>
 <ul>
 <li>A change in state of the <code>power</code> node MUST NOT affect the <code>brightness</code>, <code>color</code>, <code>temperature</code>, or <code>mode</code> values. They are independent.</li>
 </ul>
 <h3 id="brightness-optional">brightness (optional)</h3>
 <p>The brightness node MUST be present if either the <a href="#color-optional"><code>color</code></a> or <a href="#temperature-optional"><code>temperature</code></a> node is present.</p>
-<p>If present, the brightness node MUST conform to the following additional requirements:</p>
+<p>If present, the brightness node MUST conform to the <a href="../cap-level/#homie-level10"><code>homie-level/1/0</code></a> capability, unmodified.</p>
+<p>It MUST also conform to the following additional requirements:</p>
 <ul>
 <li>The <code>unit</code> attribute of the <code>value</code> property MUST be set to <code>%</code> (percent).</li>
 <li>The <code>format</code> attribute of the <code>value</code> property MUST be set to a minimum of <code>1</code> and a maximum of <code>100</code>.</li>
@@ -310,15 +312,16 @@
 <li>A change in <code>brightness</code> value MUST NOT affect the <code>power</code>, <code>color</code>, <code>temperature</code>, or <code>mode</code> state. They are independent.</li>
 </ul>
 <h3 id="color-optional">color (optional)</h3>
-<p>The color node MUST conform to the <a href="../cap-color/#homie-color10"><code>homie-color/1/0</code></a> capability, unmodified.</p>
-<p>If present, the color node MUST conform to the following additional requirements:</p>
+<p>If present, the color node MUST conform to the <a href="../cap-color/#homie-color10"><code>homie-color/1/0</code></a> capability, unmodified.</p>
+<p>It MUST also conform to the following additional requirements:</p>
 <ul>
 <li>The <a href="#brightness-optional"><code>brightness</code></a> node MUST also be present.</li>
 <li>The <a href="#mode-optional"><code>mode</code></a> node's <code>value</code> format MUST include <code>color</code>.</li>
 <li>Setting <code>color</code>'s <code>value</code> property MUST NOT affect <code>brightness</code>, <code>temperature</code>, or <code>mode</code>. They are independent -- see <a href="#device-logic">Device logic</a>.</li>
 </ul>
 <h3 id="temperature-optional">temperature (optional)</h3>
-<p>The temperature node MUST conform to the following additional requirements:</p>
+<p>If present, the temperature node MUST conform to the <a href="../cap-level/#homie-level10"><code>homie-level/1/0</code></a> capability, unmodified.</p>
+<p>It MUST also conform to the following additional requirements:</p>
 <ul>
 <li>The <code>unit</code> attribute of the <code>value</code> property MUST be set to <code>K</code> (Kelvin).</li>
 <li>The <a href="#brightness-optional"><code>brightness</code></a> node MUST also be present.</li>
