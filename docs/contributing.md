@@ -1,6 +1,6 @@
 # Contributing
 
-The [source of this documentation](https://github.com/homieiot/homie5-device-profiles) is
+The [source of this documentation](https://github.com/tieske/homie5-device-profiles) is
 available on Github. The documentation is written in markdown files which are located in
 the `./docs` folder. Upon publishing they will be rendered to a website using
 [MkDocs](https://www.mkdocs.org).
