@@ -6,9 +6,10 @@ temperature by heating and/or cooling toward one or more setpoints.
 ## Thermostat introduction
 
 A thermostat drives heating and/or cooling equipment to bring a measured
-temperature toward a target. It is composed from one or two
+temperature toward a target. It is composed from a `temperature` node that
+supplies the measured room temperature, one or two
 [`cap-regulator`](cap-regulator.md) nodes -- `heating` and/or `cooling` --
-governed by a `mode` node that decides which of them, if any, is currently
+and a `mode` node that decides which of the regulators, if any, is currently
 allowed to act.
 
 ## Profile name
@@ -46,6 +47,10 @@ Description:
         }
       }
     },
+    "temperature": {
+      "$profile": ["homie-sensor-temperature/1/0"],
+      ...
+    },
     "heating": {
       "$profile": ["homie-regulator-switch/1/0"],
       ...
@@ -65,6 +70,7 @@ Topics:
 homie/5/living-thermostat/$profile/homie-thermostat/1 → "0"
 homie/5/living-thermostat/mode/value                  → "auto"
 homie/5/living-thermostat/mode/deadband               → "2"
+homie/5/living-thermostat/temperature/value           → "21.5"
 homie/5/living-thermostat/heating/setpoint            → "20"
 homie/5/living-thermostat/cooling/setpoint            → "24"
 ```
@@ -96,11 +102,11 @@ otherwise being fully independent of one another: a write to
 `heating.setpoint` can, as a side effect, change the published value of
 `cooling.setpoint`, and vice versa.
 
-**`measured` sync**: when both `heating` and `cooling` are present,
-the two nodes typically share one physical sensor. The device MUST
-internally mirror any `measured` write -- whether its own measurement
-or one set externally -- across both nodes, so an integrator only needs to
-write to one of them.
+**Measured value**: `temperature` is the device's single source for the
+measured room temperature. The device MUST mirror `temperature`'s `value`
+into the `measured` property of `heating` and `cooling` (whichever are
+present), so an integrator reads or sets the temperature in exactly one
+place regardless of how many regulator nodes the device implements.
 
 ## Nodes
 
@@ -109,6 +115,7 @@ This device-profile implements the following nodes and capability-profiles:
 Node-ID | Capability-Profile | required | additional<br/>requirements
 -|-|-|-
 mode | n.a. | yes | yes
+temperature | [homie-sensor-temperature/1/0](cap-sensors-numeric.md#homie-sensor-temperature10)<br/>or<br/>[homie-input-temperature/1/0](cap-inputs.md#numeric-inputs) | yes | yes
 heating | [homie-regulator-switch/1/0](cap-regulator.md#homie-regulator-switch10)<br/>and/or<br/>[homie-regulator-level/1/0](cap-regulator.md#homie-regulator-level10) | no | yes
 cooling | [homie-regulator-switch/1/0](cap-regulator.md#homie-regulator-switch10)<br/>and/or<br/>[homie-regulator-level/1/0](cap-regulator.md#homie-regulator-level10) | no | yes
 action | [homie-action/1/0](cap-action.md#homie-action10) | no | yes
@@ -149,6 +156,24 @@ datatype | "`float`" |
 format | "`0:`" | value must be 0 or more
 unit | | SHOULD be the same unit as [heating](#heating-conditional)/[cooling](#cooling-conditional)'s `setpoint` property.
 
+### temperature (required)
+
+The temperature node supplies the measured room temperature. It MUST
+conform to exactly one of
+[`homie-sensor-temperature/1/0`](cap-sensors-numeric.md#homie-sensor-temperature10)
+or
+[`homie-input-temperature/1/0`](cap-inputs.md#numeric-inputs) -- the
+device's choice: a device with its own built-in sensor publishes it as a
+sensor (read-only `value`); a device that relies on an external or remote
+probe publishes it as an input (settable `value`, or settable
+`raw`/`raw-topic`).
+
+Its `value` MUST be mirrored into `heating`/`cooling`'s `measured` property
+as described in [Device logic](#device-logic). As a consequence,
+`heating`/`cooling`'s `measured` property MUST be `settable: false`: with
+`temperature` as the device's single entry point for the measured value,
+the regulators have no need to accept writes of their own.
+
 ### heating (conditional)
 
 This device-profile MUST implement at least one of `heating` or `cooling`.
@@ -164,6 +189,7 @@ It MUST also conform to the following additional requirements:
 
 - The `direction` property's value MUST be `reverse`.
 - The `unit` attribute of the `setpoint` and `measured` properties MUST be `°C`.
+- The `measured` property MUST be `settable: false`; its value comes from [temperature](#temperature-required) instead.
 - See [Device logic](#device-logic) for the cross-node rules governing `heating`'s output and setpoint relative to `mode`, `cooling`, and `deadband`.
 
 ### cooling (conditional)
@@ -181,6 +207,7 @@ It MUST also conform to the following additional requirements:
 
 - The `direction` property's value MUST be `direct`.
 - The `unit` attribute of the `setpoint` and `measured` properties MUST be `°C`.
+- The `measured` property MUST be `settable: false`; its value comes from [temperature](#temperature-required) instead.
 - See [Device logic](#device-logic) for the cross-node rules governing `cooling`'s output and setpoint relative to `mode`, `heating`, and `deadband`.
 
 ### action (optional)
