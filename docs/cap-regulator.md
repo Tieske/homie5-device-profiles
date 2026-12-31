@@ -4,19 +4,19 @@ This capability description describes a generic closed-loop regulator node.
 
 ## Regulator introduction
 
-A regulator is a node that drives a measured `current-value` toward a target
+A regulator is a node that drives a `measured` quantity toward a target
 `setpoint` by means of an `output`. Typical examples are a heating or cooling
 control loop, a humidity regulator, or an irrigation-moisture controller.
 
 Unlike most other capabilities in this project, which center on a single
 `value` property, a regulator has three distinct values that all matter at
-the same time: the target (`setpoint`), the measured actual
-(`current-value`), and the actuation result (`output`). Using the generic
+the same time: the target (`setpoint`), what's currently measured
+(`measured`), and the actuation result (`output`). Using the generic
 `value` property name for any one of these would be ambiguous, so this
 capability uses distinct names instead.
 
 On its own, a regulator node doesn't say which way `output` should move to
-close the gap between `current-value` and `setpoint` -- that depends on
+close the gap between `measured` and `setpoint` -- that depends on
 what the node is regulating (e.g. a `heating` node needs to raise output as
 the temperature drops, a `cooling` node needs to raise it as the
 temperature rises). The `direction` property makes this explicit on the
@@ -32,9 +32,9 @@ implement simultaneously -- see
 [Implementing both outputs](#implementing-both-outputs).
 
 `output` is always read-only: it reflects what the device's own control
-logic has decided to do, derived from `setpoint`, `current-value`, and
+logic has decided to do, derived from `setpoint`, `measured`, and
 `direction`. A controller influences the regulator by writing `setpoint` (or
-`current-value`, for a device with no sensor of its own), never by writing
+`measured`, for a device with no sensor of its own), never by writing
 `output` directly.
 
 ### Examples
@@ -64,7 +64,7 @@ Description:
           "format": "5:35:0.5",
           "unit": "°C"
         },
-        "current-value": {
+        "measured": {
           "settable": true,
           "retained": true,
           "datatype": "float",
@@ -93,13 +93,13 @@ Description:
 Topics:
 
 ```
-homie/5/living-thermostat/$state                                        → "ready"
-homie/5/living-thermostat/$description                                  → "{... the above json doc ...}"
-homie/5/living-thermostat/heating/$profile/homie-regulator-switch/1     → "0"
-homie/5/living-thermostat/heating/setpoint                              → "20"
-homie/5/living-thermostat/heating/current-value                         → "18.5"
-homie/5/living-thermostat/heating/direction                             → "reverse"
-homie/5/living-thermostat/heating/output-switch                        → "true"
+homie/5/living-thermostat/$state                                    → "ready"
+homie/5/living-thermostat/$description                              → "{... the above json doc ...}"
+homie/5/living-thermostat/heating/$profile/homie-regulator-switch/1 → "0"
+homie/5/living-thermostat/heating/setpoint                          → "20"
+homie/5/living-thermostat/heating/measured                          → "18.5"
+homie/5/living-thermostat/heating/direction                         → "reverse"
+homie/5/living-thermostat/heating/output-switch                     → "true"
 ```
 
 #### Full example: level output, with optional properties
@@ -146,7 +146,7 @@ Description:
           "datatype": "float",
           "format": "5:35"
         },
-        "current-value": {
+        "measured": {
           "settable": true,
           "retained": true,
           "datatype": "float",
@@ -183,7 +183,7 @@ homie/5/living-thermostat/cooling/setpoint                            → "24"
 homie/5/living-thermostat/cooling/step-size                           → "1"
 homie/5/living-thermostat/cooling/minimum                             → "5"
 homie/5/living-thermostat/cooling/maximum                             → "35"
-homie/5/living-thermostat/cooling/current-value                       → "21.5"
+homie/5/living-thermostat/cooling/measured                            → "21.5"
 homie/5/living-thermostat/cooling/direction                           → "direct"
 homie/5/living-thermostat/cooling/output-level                        → "0"
 ```
@@ -206,9 +206,9 @@ format | | the `format` attribute MUST set minimum and maximum, precision MAY be
 datatype | "`float`" |
 unit | | the unit attribute MAY be specified. A device profile using this capability MAY mandate a specific unit.
 
-### current-value
+### measured
 
-The `current-value` property (required) is the property of type `float` that
+The `measured` property (required) is the property of type `float` that
 holds the value the regulator is currently measuring.
 
 It MUST be settable, mirroring the [`cap-inputs`](cap-inputs.md) pattern: a
@@ -220,7 +220,7 @@ immediately after accepting a `set` command.
 
 attributes | value | remark
 -|-|-
-property-id | "`current-value`" |
+property-id | "`measured`" |
 settable | `true` |
 retained | `true` |
 format | | the `format` attribute SHOULD be specified for precision, minimum, and maximum.
@@ -232,7 +232,7 @@ unit | | the unit attribute MAY be specified. A device profile using this capabi
 The `direction` property (required) is the property of type `enum` that
 declares which way `output` (i.e. [`output-switch`](#output-switch) and/or
 [`output-level`](#output-level)) moves relative
-to the gap between [`current-value`](#current-value) and
+to the gap between [`measured`](#measured) and
 [`setpoint`](#setpoint). It is fixed by what the node regulates and is not
 runtime-configurable.
 
@@ -246,9 +246,9 @@ datatype | "`enum`" |
 
 Behaviour:
 
-- `direct`: `output` increases as `current-value` rises above `setpoint`
+- `direct`: `output` increases as `measured` rises above `setpoint`
   (e.g. cooling, dehumidifying).
-- `reverse`: `output` increases as `current-value` falls below `setpoint`
+- `reverse`: `output` increases as `measured` falls below `setpoint`
   (e.g. heating, humidifying).
 
 ## Optional properties
@@ -374,7 +374,7 @@ This profile defines no additional optional properties.
 
 A node MAY implement both `homie-regulator-switch/1/0` and
 `homie-regulator-level/1/0` simultaneously, by listing both profile ids in
-its `$profile` array. The shared properties (`setpoint`, `current-value`,
+its `$profile` array. The shared properties (`setpoint`, `measured`,
 `direction`, and any of the optional properties) are then published once;
 both `output-switch` and `output-level` are published side by side,
 independently reflecting the same underlying actuation.

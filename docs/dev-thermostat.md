@@ -64,9 +64,9 @@ Topics:
 ```
 homie/5/living-thermostat/$profile/homie-thermostat/1 → "0"
 homie/5/living-thermostat/mode/value                  → "auto"
-homie/5/living-thermostat/mode/deadband                → "2"
-homie/5/living-thermostat/heating/setpoint             → "20"
-homie/5/living-thermostat/cooling/setpoint             → "24"
+homie/5/living-thermostat/mode/deadband               → "2"
+homie/5/living-thermostat/heating/setpoint            → "20"
+homie/5/living-thermostat/cooling/setpoint            → "24"
 ```
 
 ## Device logic
@@ -96,9 +96,9 @@ otherwise being fully independent of one another: a write to
 `heating.setpoint` can, as a side effect, change the published value of
 `cooling.setpoint`, and vice versa.
 
-**`current-value` sync**: when both `heating` and `cooling` are present,
+**`measured` sync**: when both `heating` and `cooling` are present,
 the two nodes typically share one physical sensor. The device MUST
-internally mirror any `current-value` write -- whether its own measurement
+internally mirror any `measured` write -- whether its own measurement
 or one set externally -- across both nodes, so an integrator only needs to
 write to one of them.
 
@@ -162,7 +162,7 @@ node MAY implement one or both; see
 It MUST also conform to the following additional requirements:
 
 - The `direction` property's value MUST be `reverse`.
-- The `unit` attribute of the `setpoint` and `current-value` properties MUST be `°C`.
+- The `unit` attribute of the `setpoint` and `measured` properties MUST be `°C`.
 - See [Device logic](#device-logic) for the cross-node rules governing `heating`'s output and setpoint relative to `mode`, `cooling`, and `deadband`.
 
 ### cooling (conditional)
@@ -179,5 +179,5 @@ node MAY implement one or both; see
 It MUST also conform to the following additional requirements:
 
 - The `direction` property's value MUST be `direct`.
-- The `unit` attribute of the `setpoint` and `current-value` properties MUST be `°C`.
+- The `unit` attribute of the `setpoint` and `measured` properties MUST be `°C`.
 - See [Device logic](#device-logic) for the cross-node rules governing `cooling`'s output and setpoint relative to `mode`, `heating`, and `deadband`.
