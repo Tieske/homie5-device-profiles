@@ -111,6 +111,7 @@ Node-ID | Capability-Profile | required | additional<br/>requirements
 mode | n.a. | yes | yes
 heating | [homie-regulator-switch/1/0](cap-regulator.md#homie-regulator-switch10)<br/>and/or<br/>[homie-regulator-level/1/0](cap-regulator.md#homie-regulator-level10) | no | yes
 cooling | [homie-regulator-switch/1/0](cap-regulator.md#homie-regulator-switch10)<br/>and/or<br/>[homie-regulator-level/1/0](cap-regulator.md#homie-regulator-level10) | no | yes
+action | [homie-action/1/0](cap-action.md#homie-action10) | no | yes
 
 This device-profile MUST implement at least one of `heating` or `cooling`.
 
@@ -181,3 +182,18 @@ It MUST also conform to the following additional requirements:
 - The `direction` property's value MUST be `direct`.
 - The `unit` attribute of the `setpoint` and `measured` properties MUST be `°C`.
 - See [Device logic](#device-logic) for the cross-node rules governing `cooling`'s output and setpoint relative to `mode`, `heating`, and `deadband`.
+
+### action (optional)
+
+Once the `action` node is included, it MUST implement the action(s) for every node below that is present on the device:
+
+node | action | description
+-|-|-
+heating (if present) | heating-step-up | maps to the `heating` node, implementing the `step-up` action of the `cap-regulator` capability.
+heating (if present) | heating-step-down | maps to the `heating` node, implementing the `step-down` action of the `cap-regulator` capability.
+cooling (if present) | cooling-step-up | maps to the `cooling` node, implementing the `step-up` action of the `cap-regulator` capability.
+cooling (if present) | cooling-step-down | maps to the `cooling` node, implementing the `step-down` action of the `cap-regulator` capability.
+
+`heating` and `cooling` can both independently implement `step-up`/`step-down`; the actions are renamed per-node here to avoid colliding with each other, the same way [`homie-light`'s action table](dev-light.md#action-optional) renames `temperature`'s steps to avoid colliding with `brightness`'s.
+
+There is no action for `mode`.

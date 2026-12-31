@@ -38,6 +38,13 @@ logic has decided to do, derived from `setpoint`, `measured`, and
 `measured`, for a device with no sensor of its own), never by writing
 `output` directly.
 
+`setpoint` itself is not reinvented here: it carries over
+[`homie-level/1/0`](cap-level.md#homie-level10)'s `value` property,
+its optional `step-size`/`minimum`/`maximum` properties, and its
+`step-up`/`step-down` actions, wholesale -- renamed, and with one
+exclusion (`transition-time`). See [setpoint](#setpoint) below for the
+specifics. `measured`, `direction`, and `output` are new.
+
 ### Examples
 
 #### Minimal example: switch output
@@ -195,17 +202,22 @@ The following properties are required by every variant of this capability.
 
 ### setpoint
 
-The `setpoint` property (required) is the property of type `float` that
-holds the target value for the regulator.
+The `setpoint` property (required) is identical to the `value` property of
+[`homie-level/1/0`](cap-level.md#homie-level10), with the following
+modifications:
 
-attributes | value | remark
--|-|-
-property-id | "`setpoint`" |
-settable | `true` |
-retained | `true` |
-format | | the `format` attribute MUST set minimum and maximum, precision MAY be set.
-datatype | "`float`" |
-unit | | the unit attribute MAY be specified, and MUST be the same as the [`measured`](#measured) property's unit. A device profile using this capability MAY mandate a specific unit.
+- the `property-id` is `setpoint` instead of `value`.
+- the `unit` attribute, if specified, MUST be the same as the
+  [`measured`](#measured) property's unit.
+
+This also carries over `homie-level/1/0`'s optional `step-size`,
+`minimum`, and `maximum` properties (see
+[Optional properties](#optional-properties) below, likewise retargeted to
+`setpoint`), and its `step-up`/`step-down` actions (see
+[Actions](#actions) below). `homie-level/1/0`'s `transition-time` property
+is not carried over: a setpoint is a target a controller picks, not an
+actor physically ramping between two states, so a time-to-transition
+doesn't apply here.
 
 ### measured
 
@@ -254,68 +266,45 @@ Behaviour:
 
 ## Optional properties
 
-The following properties are optional, and apply to the [`setpoint`](#setpoint)
-property. They are identical in behaviour to the properties of the same name
-in [`homie-level/1/0`](cap-level.md#homie-level10), applied to `setpoint`
-instead of `value`.
+The following properties are optional, and identical in behaviour to the
+properties of the same name in
+[`homie-level/1/0`](cap-level.md#homie-level10), applied to `setpoint`
+instead of `value`:
 
-### step-size
+- [`step-size`](cap-level.md#step-size)
+- [`minimum`](cap-level.md#minimum)
+- [`maximum`](cap-level.md#maximum)
 
-The `step-size` property (optional) represents the step size for the
-regulator's setpoint.
+`homie-level/1/0`'s `transition-time` property is not included here -- see
+[setpoint](#setpoint) above for why.
 
-attributes | value | remark
--|-|-
-property-id | "`step-size`" |
-settable | `true` |
-retained | `true` |
-format | | the `format` attribute MUST be specified. See details below.
-datatype | "`float`" |
-unit | | the unit attribute MUST be the same as the [`setpoint`](#setpoint) property.
+## Actions
 
-The `format` attribute:
+A device implementing this profile can use the following actions (see also
+[homie-action/1/0](cap-action.md#homie-action10)), identical in behaviour
+to [`homie-level/1/0`'s actions](cap-level.md#actions), applied to
+`setpoint` instead of `value`:
 
-- minimum value MUST be greater-than 0.
-- if the [`setpoint` property](#setpoint) has a precision set in its format, then the `step-size` minimum MUST be greater-than or equal-to the precision of the [`setpoint` property](#setpoint).
+action | behaviour
+-|-
+`step-up` | Will step up the state of the [`setpoint` property](#setpoint) by the optional `step-size` property, but never beyond its maximum.
+`step-down` | Will step down the state of the [`setpoint` property](#setpoint) by the optional `step-size` property, but never below its minimum.
 
-### minimum
+The behaviour of the step-up/down actions should be as if the new value is
+posted on the `set` attribute of the [`setpoint` property](#setpoint).
 
-The minimum value [`setpoint`](#setpoint) can be set to.
-
-**Note**: if minimum is provided, then the [`maximum` property](#maximum) becomes required, and MUST be provided as well.
-
-attributes | value | remark
--|-|-
-property-id | "`minimum`" |
-settable | `true` |
-retained | `true` |
-datatype | "`float`" |
-format | | the minimum and maximum MUST be specified in the `format` attribute. It MUST be the same as for the `maximum` property.
-unit | | Optional. It does not have to be the same unit as the [`setpoint`](#setpoint) property, but MUST be the same as the `maximum` property.
-
-### maximum
-
-The maximum value [`setpoint`](#setpoint) can be set to.
-
-**Note**: if maximum is provided, then the [`minimum` property](#minimum) becomes required, and MUST be provided as well.
-
-attributes | value | remark
--|-|-
-property-id | "`maximum`" |
-settable | `true` |
-retained | `true` |
-datatype | "`float`" |
-format | | the minimum and maximum MUST be specified in the `format` attribute. It MUST be the same as for the `minimum` property.
-unit | | Optional. It does not have to be the same unit as the [`setpoint`](#setpoint) property, but MUST be the same as the `minimum` property.
+If the optional `step-size` property is not specified, then the `step-up`
+and `step-down` actions may use an implementation defined step-size.
 
 ## homie-regulator-switch/1/0
 
 The profile name is: `homie-regulator-switch/1/0`.
 
 A node implementing this profile MUST implement all of the properties
-described under [Required properties](#required-properties) above, and MAY
+described under [Required properties](#required-properties) above, MAY
 implement any of the properties described under
-[Optional properties](#optional-properties) above, plus the following
+[Optional properties](#optional-properties) above, MAY implement the
+actions described under [Actions](#actions) above, plus the following
 additional required property.
 
 #### output-switch
@@ -350,9 +339,10 @@ underfloor-heating-valve case this was originally written for.
 The profile name is: `homie-regulator-level/1/0`.
 
 A node implementing this profile MUST implement all of the properties
-described under [Required properties](#required-properties) above, and MAY
+described under [Required properties](#required-properties) above, MAY
 implement any of the properties described under
-[Optional properties](#optional-properties) above, plus the following
+[Optional properties](#optional-properties) above, MAY implement the
+actions described under [Actions](#actions) above, plus the following
 additional required property.
 
 #### output-level
@@ -369,13 +359,14 @@ format | "`0:100`" |
 datatype | "`float`" |
 unit | "`%`" |
 
-This profile defines no additional optional properties.
+This profile defines no additional optional properties or actions.
 
 ## Implementing both outputs
 
 A node MAY implement both `homie-regulator-switch/1/0` and
 `homie-regulator-level/1/0` simultaneously, by listing both profile ids in
 its `$profile` array. The shared properties (`setpoint`, `measured`,
-`direction`, and any of the optional properties) are then published once;
-both `output-switch` and `output-level` are published side by side,
-independently reflecting the same underlying actuation.
+`direction`, and any of the optional properties) and the shared actions are
+then published/available once; both `output-switch` and `output-level` are
+published side by side, independently reflecting the same underlying
+actuation.
