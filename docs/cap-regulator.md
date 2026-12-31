@@ -9,20 +9,19 @@ A regulator is a node that drives a measured `current-value` toward a target
 control loop, a humidity regulator, or an irrigation-moisture controller.
 
 Unlike most other capabilities in this project, which center on a single
-`value` property, a regulator inherently has three distinct, simultaneously
-meaningful values: the target (`setpoint`), the measured actual
+`value` property, a regulator has three distinct values that all matter at
+the same time: the target (`setpoint`), the measured actual
 (`current-value`), and the actuation result (`output`). Using the generic
 `value` property name for any one of these would be ambiguous, so this
 capability uses distinct names instead.
 
-A regulator node, found on its own with no further context, does not by
-itself say which way `output` should move to close the gap between
-`current-value` and `setpoint` -- that depends on what the node is
-regulating (e.g. a `heating` node needs to raise output as the temperature
-drops, a `cooling` node needs to raise it as the temperature rises). The
-`direction` property makes this explicit on the node itself, so a generic
-consumer can act on a regulator node without needing to know, from some
-other document, what kind of device it is part of.
+On its own, a regulator node doesn't say which way `output` should move to
+close the gap between `current-value` and `setpoint` -- that depends on
+what the node is regulating (e.g. a `heating` node needs to raise output as
+the temperature drops, a `cooling` node needs to raise it as the
+temperature rises). The `direction` property makes this explicit on the
+node itself, so a generic consumer can act on it without needing a separate
+document explaining what kind of device it's part of.
 
 The `output` can be a plain on/off actuator (e.g. a relay or a solenoid
 valve), a modulating one (e.g. a PWM-driven valve, 0-100%), or both at once
@@ -331,8 +330,8 @@ retained | `true` |
 format | | the `format` attribute SHOULD be specified to add labels for the `false` and `true` values.
 datatype | "`boolean`" |
 
-A node implementing this profile MAY additionally implement the following
-optional properties, identical in behaviour to the properties of the same
+A node implementing this profile MAY also implement the following optional
+properties, identical in behaviour to the properties of the same
 name in [`homie-switch/1/0`](cap-switch.md#homie-switch10), applied to
 `output-switch` instead of `value`. They exist to cover slow actuators,
 such as a thermal valve -- see
