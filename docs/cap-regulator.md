@@ -224,17 +224,16 @@ doesn't apply here.
 The `measured` property (required) is the property of type `float` that
 holds the value the regulator is currently measuring.
 
-It MUST be settable, mirroring the [`cap-inputs`](cap-inputs.md) pattern: a
-device with its own sensor publishes its own reading here; a device with no
-sensor of its own relies entirely on a controller or remote probe to write
-it. A device that has its own sensor and does not want externally-written
-values to have any lasting effect MAY simply republish its own reading
-immediately after accepting a `set` command.
+`settable` is the device's choice: a device with its own sensor that
+doesn't accept external overrides publishes it `settable: false`, same as
+a plain sensor would; a device that relies on a controller or remote probe
+to supply the value -- mirroring the [`cap-inputs`](cap-inputs.md)
+pattern -- publishes it `settable: true`.
 
 attributes | value | remark
 -|-|-
 property-id | "`measured`" |
-settable | `true` |
+settable | `true`/`false` | device's choice -- see above.
 retained | `true` |
 format | | the `format` attribute SHOULD be specified for precision, minimum, and maximum.
 datatype | "`float`" |
