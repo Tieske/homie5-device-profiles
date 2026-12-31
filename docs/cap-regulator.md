@@ -205,7 +205,7 @@ settable | `true` |
 retained | `true` |
 format | | the `format` attribute MUST set minimum and maximum, precision MAY be set.
 datatype | "`float`" |
-unit | | the unit attribute MAY be specified. A device profile using this capability MAY mandate a specific unit.
+unit | | the unit attribute MAY be specified, and MUST be the same as the [`measured`](#measured) property's unit. A device profile using this capability MAY mandate a specific unit.
 
 ### measured
 
@@ -226,7 +226,7 @@ settable | `true` |
 retained | `true` |
 format | | the `format` attribute SHOULD be specified for precision, minimum, and maximum.
 datatype | "`float`" |
-unit | | the unit attribute MAY be specified. A device profile using this capability MAY mandate a specific unit; if mandated, it MUST be the same unit as the [`setpoint`](#setpoint) property.
+unit | | the unit attribute MAY be specified, and MUST be the same as the [`setpoint`](#setpoint) property's unit. A device profile using this capability MAY mandate a specific unit.
 
 ### direction
 
