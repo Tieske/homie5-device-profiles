@@ -5,8 +5,9 @@ This capability description describes a generic closed-loop regulator node.
 ## Regulator introduction
 
 A regulator is a node that drives a `measured` quantity toward a target
-`setpoint` by means of an `output`. Typical examples are a heating or cooling
-control loop, a humidity regulator, or an irrigation-moisture controller.
+`setpoint` by means of an `output`. A thermostat's heating or cooling loop
+is the most familiar example; the same shape also covers a humidity
+regulator or an irrigation-moisture controller.
 
 Unlike most other capabilities in this project, which center on a single
 `value` property, a regulator has three distinct values that all matter at
