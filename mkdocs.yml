@@ -7,6 +7,7 @@ nav:
   - dev-power-switch.md
   - dev-light.md
   - dev-shutter.md
+  - dev-thermostat.md
   - cap-action.md
   - cap-inputs.md
   - cap-sensors-numeric.md
@@ -15,5 +16,6 @@ nav:
   - cap-level.md
   - cap-color.md
   - cap-log.md
+  - cap-regulator.md
   - contributing.md
   - LICENSE.md
